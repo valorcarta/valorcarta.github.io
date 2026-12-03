@@ -26,8 +26,8 @@ if (location.hostname.endsWith('github.io')) location.replace('https://valorcart
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=b74b9cfc63a2cbb698ef5f0fd85eb2">
-<link rel="icon" href="/assets/icon.svg?v=b74b9cfc63a2cbb698ef5f0fd85eb2" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css?v=b74b9cfc63a2cbb698ef5f0fd85eb2?v=7cdbfb3a02b5d71fcfe75f0fd85eb2">
+<link rel="icon" href="/assets/icon.svg?v=b74b9cfc63a2cbb698ef5f0fd85eb2?v=7cdbfb3a02b5d71fcfe75f0fd85eb2" type="image/svg+xml">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"ValorCarta","alternateName":"ValorCarta Pokémon","inLanguage":"es-ES","url":"https://valorcarta.es","mainEntity":[{"@type":"Question","name":"¿Los precios son una tasación?","acceptedAnswer":{"@type":"Answer","text":"No. Son precios de referencia de mercado; una tasación exige ver la carta."}},{"@type":"Question","name":"¿De dónde salen los precios?","acceptedAnswer":{"@type":"Answer","text":"De Cardmarket, vía la API pública de TCGdex, actualizados a diario."}},{"@type":"Question","name":"¿Cuánto cuesta usarlo?","acceptedAnswer":{"@type":"Answer","text":"El valorador y las fichas son gratis y no piden registro."}}],"potentialAction":{"@type":"SearchAction","target":"https://valorcarta.es/cartas/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
 </head>
 <body>
@@ -52,10 +52,9 @@ if (location.hostname.endsWith('github.io')) location.replace('https://valorcart
           <a href="/alertas/"><span class="mi" style="--c:#35e0d0"></span>Alertas de precio</a>
           <a href="/guardar-cartas/"><span class="mi" style="--c:#b98cff"></span>Guardar cartas</a>
           <a href="/guias/"><span class="mi" style="--c:#ff9d5c"></span>Guías de compra</a>
-          <a href="/app/"><span class="mi" style="--c:#d9a300"></span>App de precios</a>
-          <a href="/precios/"><span class="mi" style="--c:#2f6b43"></span>Precio por carta</a>
         </div>
       </details>
+      <a href="/vender/">Vender</a>
       <a href="/comprar/">Comprar</a>
       <a href="/pagar/">Informe</a>
       <a href="/productos/">Productos</a>
@@ -70,60 +69,348 @@ if (location.hostname.endsWith('github.io')) location.replace('https://valorcart
           <a href="/valorar/">Valorar gratis</a>
           <a href="/comprar/">Comprar</a>
           <a href="/productos/">Productos</a>
-          <a href="/pagar/">Informe ValorCarta</a>
-          <a href="/circulo/">Liga</a>
         </div>
       </details>
     </div>
   </nav>
 </header>
 <main><div class="vc-ancho">
+<div class="hero2">
+<style>
+  .hero2{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;align-items:center}
+  @media(max-width:860px){.hero2{grid-template-columns:1fr}.hero2 .fan{display:none}}
+  .fan{position:relative;height:330px;perspective:900px}
+  .fan a{position:absolute;top:12px;left:50%;width:172px;border-radius:12px;overflow:hidden;
+    box-shadow:0 18px 34px rgba(20,18,15,.22),0 2px 6px rgba(20,18,15,.14);
+    transition:transform .35s cubic-bezier(.2,.8,.3,1),box-shadow .35s;background:#fff}
+  .fan a img{display:block;width:100%;height:auto}
+  .fan a:nth-child(1){transform:translateX(-50%) translateX(-150px) rotate(-13deg) translateY(26px);z-index:1}
+  .fan a:nth-child(2){transform:translateX(-50%) translateX(-78px) rotate(-6deg) translateY(10px);z-index:2}
+  .fan a:nth-child(3){transform:translateX(-50%) translateY(-6px) scale(1.06);z-index:4}
+  .fan a:nth-child(4){transform:translateX(-50%) translateX(78px) rotate(6deg) translateY(10px);z-index:2}
+  .fan a:nth-child(5){transform:translateX(-50%) translateX(150px) rotate(13deg) translateY(26px);z-index:1}
+  .fan a:hover{transform:translateX(-50%) translateY(-16px) scale(1.1) rotate(0);z-index:9;
+    box-shadow:0 26px 50px rgba(20,18,15,.30)}
+  .fan:before{content:"";position:absolute;inset:6% 4% 8%;border-radius:50%;
+    background:radial-gradient(closest-side,rgba(217,163,0,.20),transparent 70%);filter:blur(18px)}
+  .hero-acciones{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px}
+  .btn-app{display:inline-flex;align-items:center;gap:8px;text-decoration:none;padding:12px 18px;
+    border-radius:12px;border:1px solid #d5cebf;background:#fff;color:#14120f;font-weight:700;font-size:.95rem;
+    box-shadow:0 1px 2px rgba(20,18,15,.05);transition:border-color .2s,color .2s,transform .16s}
+  .btn-app:hover{border-color:#d9a300;color:#7d6100}
+  .btn-app:active{transform:scale(.98)}
+  .btn-app svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  @media(max-width:520px){.hero-acciones{gap:9px}.btn-app{padding:11px 16px;font-size:.92rem}}
+</style>
 <div class="vc-tit">
   <p class="kicker">Precio real de Cardmarket · 10.648 cartas</p>
-  <h1>Cuánto valen tus cartas. De verdad.</h1>
-  <p class="sub">Actualizado a diario. Gratis y sin registro.</p>
-  <p class="micro"><span>Media de 30 días</span><i></i><span>Mínimo de cada carta</span><i></i><span>Stock comprobado hoy</span></p>
+  <h1>¿Cuánto vale tu colección hoy?</h1>
+  <p class="sub">Pega tu lista y lo sabes en un minuto: la cifra, la fecha y qué se ha movido. 20 cartas gratis, sin registro.</p>
+  <p class="hero-acciones">
+    <a class="btn-todos" href="/valorar-coleccion/">Valorar mi colección</a>
+    <a class="btn-app" href="/app/?instalar=1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M5 19h14"/></svg>Descargar la app</a>
+  </p>
+  <p class="micro"><span>10.648 cartas</span><i></i><span>23 días de archivo</span><i></i><span>Actualizado hoy</span></p>
   <div id="buscador" class="buscador vc-buscador">
     <input id="q" type="search" placeholder="Busca una carta: Charizard, Pikachu, Mew…" autocomplete="off" aria-label="Buscar carta">
     <div id="resultados" class="resultados"></div>
   </div>
 </div>
+<div class="fan" aria-hidden="true">
+  <a href="/carta/base1-4-charizard/" tabindex="-1"><img src="https://assets.tcgdex.net/en/base/base1/4/high.webp" alt="" loading="eager" fetchpriority="high"></a>
+  <a href="/carta/ru1-7-pikachu/" tabindex="-1"><img src="https://assets.tcgdex.net/en/pl/ru1/7/high.webp" alt="" loading="eager" fetchpriority="high"></a>
+  <a href="/carta/swsh7-215-umbreon-vmax/" tabindex="-1"><img src="https://assets.tcgdex.net/es/swsh/swsh7/215/high.webp" alt="" loading="eager" fetchpriority="high"></a>
+  <a href="/carta/sv08.5-161-umbreon-ex/" tabindex="-1"><img src="https://assets.tcgdex.net/es/sv/sv08.5/161/high.webp" alt="" loading="eager" fetchpriority="high"></a>
+  <a href="/carta/neo1-9-lugia/" tabindex="-1"><img src="https://assets.tcgdex.net/en/neo/neo1/9/high.webp" alt="" loading="eager" fetchpriority="high"></a>
+</div>
+</div>
+
+<section class="bloque" id="app-precios" style="padding-top:8px">
+<style>
+  #app-precios .appc{position:relative;display:grid;grid-template-columns:minmax(0,1.3fr) auto;gap:38px;
+    align-items:center;padding:28px 32px;border:1px solid #e7e1d6;border-radius:22px;
+    background:linear-gradient(180deg,#fffdf9 0%,#f8f5ee 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 1px 2px rgba(20,18,15,.05),0 18px 44px rgba(20,18,15,.08)}
+  #app-precios .appc::before{content:"";position:absolute;inset:0;border-radius:22px;pointer-events:none;
+    background:radial-gradient(115% 85% at 100% 0,rgba(217,163,0,.10),rgba(217,163,0,0) 58%)}
+  #app-precios .appc>*{position:relative}
+  #app-precios .tag{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border-radius:999px;
+    background:#f6e9c2;border:1px solid rgba(217,163,0,.38);color:#7d6100;
+    font:700 10.5px/1 "Inter Tight",system-ui,sans-serif;letter-spacing:.15em;text-transform:uppercase}
+  #app-precios .tag i{width:5px;height:5px;border-radius:50%;background:#d9a300}
+  #app-precios h2::before{content:none}
+  #app-precios h2{margin:16px 0 9px;font-family:"Inter Tight",system-ui,sans-serif;font-weight:800;
+    font-size:clamp(21px,2.1vw,27px);line-height:1.12;letter-spacing:-.03em;color:#14120f}
+  #app-precios h2 em{font-style:normal;box-shadow:inset 0 -3px 0 #d9a300}
+  #app-precios .appc p{margin:0;color:#5f5a51;font-size:15.5px;line-height:1.52;max-width:46ch}
+  #app-precios .acciones{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:20px}
+  #app-precios .cta2{display:inline-flex;align-items:center;gap:9px;text-decoration:none;padding:14px 22px;
+    border-radius:13px;border:1px solid rgba(140,105,0,.9);color:#1a1405;font-weight:750;font-size:.98rem;
+    background:linear-gradient(180deg,#ecc14f,#d9a300);
+    box-shadow:0 1px 0 rgba(255,255,255,.45) inset,0 6px 18px rgba(217,163,0,.22)}
+  #app-precios .cta2:hover{filter:brightness(1.04)}
+  #app-precios .cta3{display:inline-flex;align-items:center;gap:8px;text-decoration:none;padding:13px 18px;
+    border-radius:13px;border:1px solid #d5cebf;background:#fffdf9;color:#14120f;font-weight:700;font-size:.94rem;
+    box-shadow:0 1px 2px rgba(20,18,15,.04)}
+  #app-precios .cta3:hover{border-color:#d9a300;color:#7d6100}
+  #app-precios .cta3 svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  #app-precios .enlaces{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:15px}
+  #app-precios .enl{color:#14120f;text-decoration:none;border-bottom:2px solid #d9a300;padding-bottom:1px;
+    font-weight:600;font-size:.9rem}
+  #app-precios .appc p.micro2{margin:18px 0 0;font-size:12px;color:#958e82;letter-spacing:.01em;max-width:none}
+  #app-precios .movil{justify-self:end;width:220px;position:relative}
+  #app-precios .movil::before{content:"";position:absolute;inset:-48px -36px;border-radius:50%;pointer-events:none;
+    background:radial-gradient(circle,rgba(217,163,0,.17),rgba(217,163,0,0) 66%)}
+  #app-precios .pantalla{position:relative;display:flex;flex-direction:column;aspect-ratio:9/19.5;
+    border:7px solid #14120f;border-radius:30px;background:#f6f4ef;overflow:hidden;
+    box-shadow:0 20px 44px rgba(20,18,15,.20),0 44px 80px rgba(20,18,15,.10)}
+  #app-precios .pbarra{display:flex;align-items:center;gap:6px;padding:9px 10px;border-bottom:1px solid #e5e0d5}
+  #app-precios .pbarra b{width:19px;height:19px;border-radius:6px;display:grid;place-items:center;
+    background:linear-gradient(160deg,#f0c869,#b98c00);color:#1a1405;font-size:8px;font-weight:800}
+  #app-precios .pbarra span{font-size:8.5px;font-weight:700;letter-spacing:.14em;color:#3a352e}
+  #app-precios .pbarra i{margin-left:auto;font-style:normal;font-size:7.5px;font-weight:700;letter-spacing:.08em;
+    color:#6d6860;border:1px solid #d5cebf;border-radius:99px;padding:3px 6px}
+  #app-precios .pcuerpo{padding:11px 10px 0}
+  #app-precios .ptit{font-family:"Inter Tight",system-ui,sans-serif;font-weight:800;font-size:14px;
+    line-height:1.1;letter-spacing:-.035em;color:#14120f}
+  #app-precios .pficha{display:flex;gap:8px;margin-top:10px;padding:8px;border-radius:12px;background:#fffdf9;
+    border:1px solid #e5e0d5;box-shadow:0 1px 2px rgba(20,18,15,.05),0 8px 18px rgba(20,18,15,.06)}
+  #app-precios .pficha img{width:46px;height:64px;border-radius:5px;object-fit:cover;flex:0 0 46px;
+    background:#efece4;box-shadow:0 1px 3px rgba(20,18,15,.18)}
+  #app-precios .pdatos{min-width:0;flex:1}
+  #app-precios .pdatos strong{display:block;font-size:11px;letter-spacing:-.02em;color:#14120f}
+  #app-precios .pdatos small{display:block;font-size:8px;color:#958e82;margin-top:1px}
+  #app-precios .peur{font-size:15px;font-weight:800;letter-spacing:-.035em;color:#14120f;margin-top:5px;
+    font-variant-numeric:tabular-nums}
+  #app-precios .peur em{font-style:normal;font-size:7.5px;font-weight:600;letter-spacing:0;color:#6d6860;margin-left:3px}
+  #app-precios .pbanda{position:relative;height:4px;border-radius:99px;background:#efece4;margin-top:7px}
+  #app-precios .pbanda .ph{position:absolute;left:0;top:0;height:4px;width:59.7%;border-radius:99px;
+    background:linear-gradient(90deg,rgba(217,163,0,.55),rgba(217,163,0,.95))}
+  #app-precios .pbanda .pr{position:absolute;left:59.7%;top:0;height:4px;width:40.3%;border-radius:0 99px 99px 0;
+    background:linear-gradient(90deg,rgba(20,18,15,.10),rgba(20,18,15,.30))}
+  #app-precios .pbanda i{position:absolute;top:50%;width:7px;height:7px;border-radius:50%;transform:translate(-50%,-50%);
+    border:1.5px solid #fffdf9}
+  #app-precios .pbanda .d1{left:0;background:#d9a300;box-shadow:0 0 0 1px #b98c00}
+  #app-precios .pbanda .d2{left:59.7%;background:#3a352e;box-shadow:0 0 0 1px #d5cebf}
+  #app-precios .pley{display:flex;justify-content:space-between;gap:6px;margin-top:5px;
+    font-size:7.5px;color:#6d6860;letter-spacing:.01em}
+  #app-precios .prow{display:flex;align-items:center;gap:7px;margin-top:6px;padding:6px 7px;border-radius:10px;
+    background:#fffdf9;border:1px solid #eae5da}
+  #app-precios .prow img{width:24px;height:33px;border-radius:3px;object-fit:cover;flex:0 0 24px;background:#efece4}
+  #app-precios .prow div{flex:1;min-width:0}
+  #app-precios .prow strong{display:block;font-size:9px;color:#14120f;letter-spacing:-.01em;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #app-precios .prow small{display:block;font-size:7px;color:#958e82}
+  #app-precios .prow b{font-size:9.5px;font-weight:750;color:#14120f;font-variant-numeric:tabular-nums}
+  #app-precios .pnav{margin-top:auto;display:flex;justify-content:space-around;align-items:center;
+    padding:9px 4px 11px;border-top:1px solid #e5e0d5;background:#f8f5ee}
+  #app-precios .pnav b{font-size:7.5px;color:#7d6100;background:rgba(217,163,0,.13);border-radius:7px;padding:4px 8px}
+  #app-precios .pnav span{font-size:7.5px;color:#958e82}
+  @media(max-width:820px){
+    #app-precios .appc{grid-template-columns:1fr;gap:0;padding:24px 20px 26px;justify-items:start}
+    #app-precios .movil{display:none}
+    #app-precios .appc p{max-width:none}
+    #app-precios .acciones{gap:10px;margin-top:18px}
+    #app-precios .enlaces{gap:10px 18px;margin-top:14px}
+    #app-precios h2{font-size:clamp(21px,6vw,25px)}
+  }
+</style>
+<div class="appc">
+  <div>
+    <span class="tag"><i></i>La app · gratis</span>
+    <h2>Mira lo que te dan por tu carta <em>antes de venderla</em></h2>
+    <p>Compara en una pantalla lo que pagan las tiendas españolas, lo que piden los particulares y lo que cuesta en tienda. Con fecha y número de precios.</p>
+    <div class="acciones">
+      <a class="cta2" href="/app/">Abrir la app <span aria-hidden="true">→</span></a>
+      <a class="cta3" href="/app/?instalar=1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M5 19h14"/></svg>Descargar la app</a>
+    </div>
+    <div class="enlaces">
+      <a class="enl" href="/demo/">Ver la app en el móvil</a>
+      <a class="enl" href="/precios/">Ver precios por carta</a>
+    </div>
+    <p class="micro2">Gratis y sin registro · se revisa cada semana</p>
+  </div>
+  <div class="movil" aria-hidden="true">
+    <div class="pantalla">
+      <div class="pbarra"><b>VC</b><span>VALORCARTA</span><i>GRATIS</i></div>
+      <div class="pcuerpo">
+        <div class="ptit">¿Cuánto te dan por tu carta?</div>
+        <div class="pficha">
+          <img src="https://assets.tcgdex.net/es/xy/xy12/11/high.webp" alt="" loading="lazy" width="46" height="64">
+          <div class="pdatos">
+            <strong>Charizard</strong>
+            <small>Evoluciones · 6 precios</small>
+            <div class="peur">58,50&nbsp;€<em>te darían</em></div>
+            <div class="pbanda"><span class="ph"></span><span class="pr"></span><i class="d1"></i><i class="d2"></i></div>
+            <div class="pley"><span>58,50 € te dan</span><span>piden 59–111 €</span></div>
+          </div>
+        </div>
+        <div class="prow">
+          <img src="https://assets.tcgdex.net/es/sv/sv02/079/high.webp" alt="" loading="lazy" width="28" height="39">
+          <div><strong>Bellibolt ex</strong><small>EX · 85 precios</small></div>
+          <b>30,54&nbsp;€</b>
+        </div>
+        <div class="prow">
+          <img src="https://assets.tcgdex.net/es/sv/sv06/134/high.webp" alt="" loading="lazy" width="28" height="39">
+          <div><strong>Blissey ex</strong><small>EX · 23 precios</small></div>
+          <b>30,54&nbsp;€</b>
+        </div>
+        <div class="prow">
+          <img src="https://assets.tcgdex.net/es/sv/sv03.5/025/high.webp" alt="" loading="lazy" width="28" height="39">
+          <div><strong>Pikachu</strong><small>151 · 19 precios</small></div>
+          <b>110,50&nbsp;€</b>
+        </div>
+      </div>
+      <div class="pnav"><b>Buscar</b><span>Mis cartas</span><span>Cuenta</span></div>
+    </div>
+  </div>
+</div>
+</section>
+<section class="pasos" aria-label="Cómo funciona">
+<style>
+  .pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:26px 0 10px}
+  @media(max-width:820px){.pasos{grid-template-columns:1fr}}
+  .pasos .ps{position:relative;display:block;background:#fffdf9;border:1px solid #e7e1d6;border-radius:18px;
+    padding:18px 18px 16px;text-decoration:none;color:#14120f;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 1px 2px rgba(20,18,15,.05),0 10px 26px rgba(20,18,15,.06)}
+  .pasos .ps:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 2px 6px rgba(20,18,15,.07),0 18px 40px rgba(20,18,15,.10)}
+  .pasos .ps.final{border-color:#e3c98a;background:#fffaf0}
+  .pasos .n{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;
+    background:#14120f;color:#fff;font:700 13px/1 "Inter Tight",system-ui,sans-serif;margin-bottom:10px}
+  .pasos .ps.final .n{background:#d9a300;color:#14120f}
+  .pasos h3{font-family:"Inter Tight",system-ui,sans-serif;font-weight:800;letter-spacing:-.02em;font-size:1.05rem;margin:0 0 4px}
+  .pasos p{margin:0;color:#5a554c;font-size:.9rem;line-height:1.42}
+  .pasos .go{display:inline-block;margin-top:10px;font-weight:700;font-size:.88rem;border-bottom:2px solid #d9a300}
+  .pasos .precio{display:block;margin-top:8px;font:700 11px/1 ui-monospace,monospace;letter-spacing:.1em;color:#8a6400;text-transform:uppercase}
+</style>
+<a class="ps" href="/valorar/"><span class="n">1</span><h3>Valora gratis</h3><p>Pega tu lista y ves cuánto vale hoy, con la fecha. Sin registro.</p><span class="go">Valorar mi colección →</span></a>
+<a class="ps" href="/informe-muestra/"><span class="n">2</span><h3>Mira el diagnóstico</h3><p>Si esa carta está cara o barata, cuánto se ha movido y qué haría con ella.</p><span class="go">Ver una muestra gratis →</span></a>
+<a class="ps final" href="/pagar/"><span class="n">3</span><h3>Guárdala y recibe el aviso</h3><p>Cada mañana, con la fecha del dato. Si se mueve, te llega el aviso.</p><span class="precio">Informe ValorCarta · 9 €/mes</span><span class="go">Ver el informe →</span></a>
+</section>
+
+<section class="verdad2">
+<style>
+  .verdad2{background:linear-gradient(180deg,#efece4,#f6f4ef);border:1px solid #e4dfd3;border-radius:24px;padding:34px 30px 32px;margin:26px 0 8px}
+  @media(max-width:760px){.verdad2{padding:24px 18px}}
+  .verdad2 .e{font:600 10px/1 ui-monospace,monospace;letter-spacing:.2em;text-transform:uppercase;color:#8a6400;margin:0}
+  .verdad2 h2{font-family:"Inter Tight",system-ui,sans-serif;font-weight:800;letter-spacing:-.03em;font-size:clamp(1.5rem,3.2vw,2.1rem);margin:10px 0 8px;line-height:1.05;max-width:24ch}
+  .verdad2 .intro{color:#5a554c;margin:0 0 20px;max-width:62ch}
+  .verdad2 .fila{background:transparent;border-radius:0;box-shadow:none;display:grid;grid-template-columns:minmax(180px,240px) minmax(120px,170px) 1fr;gap:18px;align-items:center;
+    padding:16px 0;border-top:1px solid #e0d9c9}
+  @media(max-width:820px){.verdad2 .fila{grid-template-columns:1fr;gap:8px;padding:18px 0}}
+  .verdad2 .q{display:block;font-size:.98rem;color:#4a443c;line-height:1.35}
+  .verdad2 .q s{display:block;margin-top:6px;font:800 1.35rem/1 "Inter Tight",system-ui,sans-serif;color:#a39c8f;text-decoration-thickness:2px}
+  .verdad2 .q em{display:block;margin-top:2px;font:600 9px/1 ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:#a39c8f;font-style:normal}
+  .verdad2 .real b{display:block;font:800 1.7rem/1 "Inter Tight",system-ui,sans-serif;letter-spacing:-.03em;color:#8a6400}
+  .verdad2 .real span{display:block;margin-top:4px;font:600 9px/1 ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:#8d8474}
+  .verdad2 .txt{margin:0;font-size:.94rem;line-height:1.45;color:#14120f;max-width:54ch}
+  .verdad2 .v{display:block;margin-top:8px;font:700 12px/1.3 ui-monospace,monospace;letter-spacing:.06em;color:#14120f;text-transform:uppercase}
+  .verdad2 .nm{display:block;margin-top:6px;font-size:.8rem;color:#8a6400;text-decoration:none;border-bottom:1px solid #e3d3a8;width:fit-content}
+  .verdad2 .cierre{margin:20px 0 0;font-size:.95rem;color:#3a352c;border-top:1px solid #e0d9c9;padding-top:16px}
+  .verdad2 .cta{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 0}
+  .verdad2 .btn{display:inline-block;padding:13px 18px;border-radius:12px;text-decoration:none;font-weight:700;font-size:.95rem;
+    background:#14120f;color:#fff;box-shadow:0 1px 2px rgba(20,18,15,.12),0 10px 24px rgba(20,18,15,.16)}
+
+  @media(max-width:640px){
+    .verdad2 .fila{padding:13px 0 15px;gap:4px}
+    .verdad2 .q{font-size:.92rem;line-height:1.3}
+    .verdad2 .q s{display:none}
+    .verdad2 .q em{font-size:8px;margin-top:4px}
+    .verdad2 .real{margin-top:2px}
+    .verdad2 .real b{font-size:1.45rem}
+    .verdad2 .real span{font-size:8px}
+    .verdad2 .txt{font-size:.88rem;line-height:1.4;margin-top:2px}
+    .verdad2 .nm{font-size:.76rem;margin-top:4px}
+    .verdad2 .cierre{font-size:.9rem;padding-top:14px}
+    .verdad2 .btn{padding:12px 16px;font-size:.9rem}
+  }
+  .verdad2 .btn.ghost{background:#fffdf9;color:#14120f;border:1px solid #d7d0c0;box-shadow:0 1px 2px rgba(20,18,15,.05),0 8px 18px rgba(20,18,15,.06)}
+</style>
+<p class="e">Lo que oyes cuando vas a vender</p>
+<h2>Tres frases que te cuestan dinero</h2>
+<p class="intro">Casi nunca hay mala fe: repiten lo que oyeron. El problema es que no tienes el dato para contestar. Estas tres lo resuelven.</p>
+<div class="filas" id="casos"><div class="fila">
+    <div class="q">«Unown está a 347,77 €»<s>347,77 €</s><em>lo que se pide hoy</em><a class="nm" href="/carta/exu-A-unown/">Unown</a></div>
+    <div class="real"><b>112,30 €</b><span>media 30 días · 2026-12-03</span></div>
+    <p class="txt">Ese es el precio que piden, no el que se paga. La media de lo vendido en 30 días está por debajo: si pagas la cifra del anuncio, pagas la prisa de otro.</p>
+  </div>
+  <div class="fila">
+    <div class="q">«Palkia Origen V-ASTRO: te la dejo en 44,99 €»<s>44,99 €</s><em>lo más barato del mes</em><a class="nm" href="/carta/swsh12.5gg-GG67-palkia-origen-v-astro/">Palkia Origen V-ASTRO · Cenit Supremo Galería de Galar</a></div>
+    <div class="real"><b>127,39 €</b><span>media 30 días · 2026-12-03</span></div>
+    <p class="txt">Ese mínimo existe, pero es el suelo del mes, no el precio de la carta. La media está muy por encima: quien te ofrece el suelo te está comprando por lo que nadie pagó.</p>
+  </div>
+  <div class="fila">
+    <div class="q">«Charizard está a 3096,21 €»<s>3096,21 €</s><em>la versión cara</em><a class="nm" href="/carta/base1-4-charizard/">Charizard · Edición Básica</a></div>
+    <div class="real"><b>372,28 €</b><span>la otra versión del mismo número</span></div>
+    <p class="txt">Mismo dibujo y mismo número, dos cartas distintas. La de 3096,21 € y la de 372,28 € no se comparan: antes de discutir el precio, mira cuál tienes.</p>
+  </div></div>
+<p class="cierre">El informe te da el precio de cierre, la fecha y la versión exacta. Y si no hay dato, lo dice en vez de inventarlo.</p>
+<p class="cta"><a class="btn" href="/valorar/">Valorar mi colección gratis →</a><a class="btn ghost" href="/informe-muestra/">Ver una muestra del informe</a></p>
+</section>
+
+
 
 <section class="vc-unidad">
   
-  <section class="cta-band">
+  <section class="cta-band" style="display:block">
     <div>
-      <h2>¿Cuánto vale tu colección?</h2>
-      <p>Dos minutos, gratis y sin registro. Guardas el enlace y el valor se actualiza solo cada día. <a href="/pagar/">Ver el informe →</a></p>
+      <p class="kicker">Lo que ha hecho el mercado desde el 02/11/2026</p>
+      <p style="font-size:17px;margin:6px 0 0"><b>28,5 %</b> de las cartas con precio real han caído más de un 10 % · <b>10.648</b> cartas con precio · <b>126.332,75 €</b> vale el catálogo entero.</p>
     </div>
-    <a class="btn-todos" data-funnel="1-valorar" href="/valorar/">Valorar mi colección</a>
   </section>
 
-  <div class="vc3">
-    <a class="v3-card v3-dark" href="/carta/base1-4-charizard/">
-      <span class="v3-k">La carta de la semana</span>
-      <span class="v3-t"><h2>Charizard</h2><p>Precio medio real de Cardmarket, con su mínimo de 30 días al lado.</p></span>
-      <span class="v3-l"><span class="v3-p">3489,25 €</span><span class="v3-b">Ver la ficha</span></span>
-      <span class="v3-img"><img src="https://assets.tcgdex.net/en/base/base1/4/high.webp" alt="Charizard" loading="eager"></span>
+  <div class="vc3b">
+    <style>
+      .vc3b{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:14px;margin:26px 0 6px}
+      @media(max-width:820px){.vc3b{grid-template-columns:1fr}}
+      .c3{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:18px;
+          border-radius:18px;padding:22px 22px 18px;text-decoration:none;overflow:hidden;
+          box-shadow:0 1px 2px rgba(20,18,15,.05),0 10px 26px rgba(20,18,15,.06)}
+      .c3 .k{display:block;font:600 10px/1 ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase;opacity:.65}
+      .c3 .t{display:block;font-family:"Inter Tight",sans-serif;font-weight:800;letter-spacing:-.03em;font-size:26px;line-height:1.05;margin:10px 0 6px}
+      .c3 .d{display:block;font-size:14px;line-height:1.45;opacity:.75;margin:0}
+      .c3 .f{display:flex;align-items:baseline;gap:10px;margin-top:14px}
+      .c3 .p{font-family:"Inter Tight",sans-serif;font-weight:800;font-size:22px;letter-spacing:-.02em}
+      .c3 .b{font-size:13px;font-weight:600;border-bottom:1px solid currentColor;padding-bottom:1px}
+      .c3-ink{background:#14120f;color:#f6f4ef}
+      .c3-ink .b{color:#d9a300;border-color:#d9a300}
+      .c3-pap{background:#fffdf9;border:1px solid #e7e1d6;color:#14120f}
+      .c3-pap:before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#d9a300,#e8c95a 60%,transparent)}
+      .c3-img{position:absolute;right:10px;bottom:10px;width:92px;opacity:.92;transform:rotate(-5deg);pointer-events:none}
+      .c3.has-img .t,.c3.has-img .d{padding-right:96px}
+      .c3-img img{width:100%;height:auto;display:block}
+    </style>
+    <a class="c3 c3-ink" href="/valorar-coleccion/">
+      <span>
+        <span class="k">Empieza aquí</span>
+        <span class="t">Tu colección,<br>con fecha de hoy</span>
+        <span class="d">Pega la lista. 20 cartas gratis y la cifra con el día al lado.</span>
+      </span>
+      <span class="f"><span class="b">Valorar ahora →</span></span>
     </a>
-    <a class="v3-card v3-azul" href="https://www.amazon.es/dp/B0GCJVSFV5?tag=valorcarta-21&ascsubtag=vc-portada-B0GCJVSFV5" rel="sponsored nofollow noopener" target="_blank">
-      <span class="v3-k">Cazafalsas</span>
-      <span class="v3-t"><h2>La linterna que delata una falsa</h2><p>365 nm: lo que el ojo no ve.</p></span>
-      <span class="v3-l"><span class="v3-p">32,99 €</span><span class="v3-b">Comprar</span></span>
-      <span class="v3-img"><img src="/productos/producto-B0GCJVSFV5.webp" alt="Linterna UV 365 nm" loading="lazy"></span>
+    <a class="c3 c3-pap has-img" href="/carta/base1-4-charizard/">
+      <span>
+        <span class="k">La carta de la semana</span>
+        <span class="t">Charizard</span>
+        <span class="d">Edición Básica</span>
+      </span>
+      <span class="f"><span class="p">3489,25 €</span><span class="b">Ver la ficha</span></span>
+      <span class="c3-img"><img src="https://assets.tcgdex.net/en/base/base1/4/high.webp" alt="Charizard" loading="lazy"></span>
     </a>
-    <a class="v3-card v3-rosa" href="https://www.amazon.es/dp/B0BMGR3QZW?tag=valorcarta-21&ascsubtag=vc-portada-B0BMGR3QZW" rel="sponsored nofollow noopener" target="_blank">
-      <span class="v3-k">Lo que sí se vende</span>
-      <span class="v3-t"><h2>Mazo listo para jugar</h2><p>60 cartas, sin montar nada.</p></span>
-      <span class="v3-l"><span class="v3-p">34,99 €</span><span class="v3-b">Comprar</span></span>
-      <span class="v3-img"><img src="/productos/producto-B0BMGR3QZW.webp" alt="Baraja de liga Mew VMAX" loading="lazy"></span>
+    <a class="c3 c3-pap" href="/mercado/">
+      <span>
+        <span class="k">El mercado, en una línea</span>
+        <span class="t">28,5 %</span>
+        <span class="d">de las cartas con precio real han caído más de un 10 % desde el 02/11/2026 (23 días).</span>
+      </span>
+      <span class="f"><span class="b">Ver qué se mueve →</span></span>
     </a>
   </div>
   <p class="vc-aviso">Enlaces de afiliado de Amazon: ValorCarta recibe una comisión sin coste para ti. Los precios los pone Amazon; el stock se comprueba antes de mostrarlo.</p>
 
   <div class="vc-compra-cab">
     <div><h2>Lo que está a la venta hoy</h2><p>Solo entra lo que el vigilante ha visto comprable hoy. El sello es el estado real.</p></div>
-    <span class="vc-pill">27 productos verificados</span>
+    <span class="vc-pill">28 productos verificados</span>
   </div>
   <div class="vc-estante">
       <a class="vc-prod" href="https://www.amazon.es/dp/B0BMGR3QZW?tag=valorcarta-21&ascsubtag=vc-portada-B0BMGR3QZW" rel="sponsored nofollow noopener" target="_blank">
@@ -131,86 +418,78 @@ if (location.hostname.endsWith('github.io')) location.replace('https://valorcart
       <span class="placa"><img src="/productos/producto-B0BMGR3QZW.webp" alt="" loading="lazy" decoding="async"></span>
       <span class="num">[ 01 ] MAZO</span>
       <h3>Baraja de liga Mew VMAX</h3>
-      <p class="micro">60 cartas listas para jugar</p>
-      <span class="linea"><span class="p">34,99 €</span><span class="boton">Comprar</span></span>
+      <span class="linea"><span class="p">29,70 €</span><span class="boton">Comprar</span></span>
     </a>
       <a class="vc-prod" href="https://www.amazon.es/dp/B0G5YX5XVQ?tag=valorcarta-21&ascsubtag=vc-portada-B0G5YX5XVQ" rel="sponsored nofollow noopener" target="_blank">
       <span class="sello">en stock</span>
       <span class="placa"><img src="/productos/producto-B0G5YX5XVQ.webp" alt="" loading="lazy" decoding="async"></span>
       <span class="num">[ 02 ] MAZO</span>
       <h3>Baraja de liga Mewtwo ex</h3>
-      <p class="micro">60 cartas listas para jugar</p>
-      <span class="linea"><span class="p">49,03 €</span><span class="boton">Comprar</span></span>
+      <span class="linea"><span class="p">49,04 €</span><span class="boton">Comprar</span></span>
     </a>
       <a class="vc-prod" href="/comprar/" rel="sponsored nofollow noopener" target="_blank">
       <span class="sello">en stock</span>
       <span class="placa"><img src="/productos/producto-B078NBBQXQ.webp" alt="" loading="lazy" decoding="async"></span>
       <span class="num">[ 03 ] MAZO</span>
       <h3>Mazo Ampharos ex</h3>
-      <p class="micro">Baraja de 60 cartas, sin abrir sobres</p>
-      <span class="linea"><span class="p">31,03 €</span><span class="boton">Comprar</span></span>
+      <span class="linea"><span class="p">123,12 €</span><span class="boton">Comprar</span></span>
     </a>
       <a class="vc-prod" href="https://www.amazon.es/dp/B0HMJ88KGX?tag=valorcarta-21&ascsubtag=vc-portada-B0HMJ88KGX" rel="sponsored nofollow noopener" target="_blank">
       <span class="sello">en stock</span>
       <span class="placa"><img src="/productos/producto-B0HMJ88KGX.webp" alt="" loading="lazy" decoding="async"></span>
       <span class="num">[ 04 ] LATA</span>
       <h3>Lata Otoño EX</h3>
-      <p class="micro">Promo asegurada dentro</p>
-      <span class="linea"><span class="p">32,99 €</span><span class="boton">Comprar</span></span>
+      <span class="linea"><span class="p">39,95 €</span><span class="boton">Comprar</span></span>
     </a>
       <a class="vc-prod" href="https://www.amazon.es/dp/B0C8YBXDYQ?tag=valorcarta-21&ascsubtag=vc-portada-B0C8YBXDYQ" rel="sponsored nofollow noopener" target="_blank">
       <span class="sello ult">últimas</span>
       <span class="placa"><img src="/productos/producto-B0C8YBXDYQ.webp" alt="" loading="lazy" decoding="async"></span>
       <span class="num">[ 05 ] SOBRE</span>
       <h3>Booster Bundle 151</h3>
-      <p class="micro">6 sobres del 151</p>
-      <span class="linea"><span class="p">36,95 €</span><span class="boton">Comprar</span></span>
+      <span class="linea"><span class="p">158,02 €</span><span class="boton">Comprar</span></span>
     </a>
-      <a class="vc-prod" href="https://www.amazon.es/dp/B0BCPRFMQH?tag=valorcarta-21&ascsubtag=vc-portada-B0BCPRFMQH" rel="sponsored nofollow noopener" target="_blank">
+      <a class="vc-prod" href="/comprar/" rel="sponsored nofollow noopener" target="_blank">
       <span class="sello ult">últimas</span>
       <span class="placa"><img src="/productos/producto-B0BCPRFMQH.webp" alt="" loading="lazy" decoding="async"></span>
       <span class="num">[ 06 ] SOBRE</span>
       <h3>Sobre Silver Tempest</h3>
-      <p class="micro">Sobre suelto para probar</p>
-      <span class="linea"><span class="p">38,64 €</span><span class="boton">Comprar</span></span>
+      <span class="linea"><span class="p">21,55 €</span><span class="boton">Comprar</span></span>
     </a>
       <a class="vc-prod" href="https://www.amazon.es/dp/B085DNDLC1?tag=valorcarta-21&ascsubtag=vc-portada-B085DNDLC1" rel="sponsored nofollow noopener" target="_blank">
       <span class="sello">en stock</span>
       <span class="placa"><img src="/productos/producto-B085DNDLC1.webp" alt="" loading="lazy" decoding="async"></span>
       <span class="num">[ 07 ] FUNDAS</span>
       <h3>Ultra Pro Penny Sleeve, 400 fundas blandas</h3>
-      <p class="micro">Lo primero antes de tocar la carta</p>
-      <span class="linea"><span class="p">7,31 €</span><span class="boton">Comprar</span></span>
+      <span class="linea"><span class="p">7,60 €</span><span class="boton">Comprar</span></span>
     </a>
       <a class="vc-prod" href="https://www.amazon.es/dp/B000Q5ZMM0?tag=valorcarta-21&ascsubtag=vc-portada-B000Q5ZMM0" rel="sponsored nofollow noopener" target="_blank">
       <span class="sello">en stock</span>
       <span class="placa"><img src="/productos/producto-B000Q5ZMM0.webp" alt="" loading="lazy" decoding="async"></span>
       <span class="num">[ 08 ] TOPLOADER</span>
       <h3>Ultra Pro Toploader 3x4, pack de 25</h3>
-      <p class="micro">La esquina deja de doblarse</p>
-      <span class="linea"><span class="p">7,96 €</span><span class="boton">Comprar</span></span>
+      <span class="linea"><span class="p">8,28 €</span><span class="boton">Comprar</span></span>
     </a>
   </div>
 
   <div class="puerta">
   <div class="puerta-bloque" aria-hidden="true"></div>
   <div class="puerta-cta">
-    <p class="puerta-et">Informe ValorCarta · 9 €/mes</p>
-    <p class="puerta-txt">Las cartas que más se mueven esta semana y cuánto ha cambiado cada una: el radar completo, con su variación de 7 y 30 días.</p>
-    <a class="btn-todos" data-funnel="puerta-carta" href="/informe-muestra/">Ver el informe · muestra gratis →</a>
-    <p class="puerta-min">El precio de hoy sigue gratis. El informe añade el diagnóstico: comprar, aguantar o vender.</p>
+    <p class="puerta-et">Solo socios</p>
+    <p class="puerta-txt">Las cartas que más se mueven esta semana y cuánto ha cambiado cada una: el radar completo, solo para socios.</p>
+    <a class="btn-todos" data-funnel="puerta-venta" href="/vender/">Quiero vender mi colección →</a>
+    <p class="puerta-min">El precio de hoy sigue gratis: no cobramos por lo que ya es público.</p>
   </div>
 </div>
 
   <div class="vc-pie">
     <p class="nota">Precios de Amazon de hoy; el stock se comprueba antes de mostrarlo. Si un producto se agota, desaparece de aquí solo.</p>
-    <a class="btn-todos" href="/productos/">Ver los 27 productos que sí se venden →</a>
+    <a class="btn-todos" href="/productos/">Ver los 28 productos que sí se venden →</a>
   </div>
 </section>
 
 <div class="vc-fija" id="vcFija">
   <span>Solo enlazamos lo que hoy se puede comprar</span>
-  <span class="der"><a href="/valorar/">Valorar mi colección</a><a class="btn" href="/productos/">Comprar los 27 →</a></span>
+  <span class="der"><a href="/valorar/">Valorar mi colección</a><a class="btn" href="/productos/">Comprar los 28 →</a></span>
 </div>
 <script>
 (() => { const b = document.getElementById('vcFija'); if (!b) return;
@@ -223,30 +502,30 @@ if (location.hostname.endsWith('github.io')) location.replace('https://valorcart
   <h2>Los Pokémon que más se buscan</h2>
   <p class="muted small">Una carta de cada uno, con el precio de referencia de hoy. Toca para ver todas sus versiones.</p>
   <div class="munecos-grid">
-    <a class="muneco" href="/carta/sv03.5-173-pikachu/">
-      <img src="https://assets.tcgdex.net/es/sv/sv03.5/173/low.webp" alt="Carta de Pikachu" width="245" height="342" loading="lazy" decoding="async">
+    <a class="muneco" href="/carta/sv02-062-pikachu/">
+      <img src="https://assets.tcgdex.net/es/sv/sv02/062/low.webp" alt="Carta de Pikachu" width="245" height="342" loading="lazy" decoding="async">
       <span class="m-name">Pikachu</span>
-      <span class="m-price">62,30 €</span>
+      <span class="m-price">212,72 €</span>
     </a>
 <a class="muneco" href="/carta/sv06-188-eevee/">
       <img src="https://assets.tcgdex.net/es/sv/sv06/188/low.webp" alt="Carta de Eevee" width="245" height="342" loading="lazy" decoding="async">
       <span class="m-name">Eevee</span>
-      <span class="m-price">70,40 €</span>
+      <span class="m-price">43,40 €</span>
     </a>
 <a class="muneco" href="/carta/sv03.5-094-gengar/">
       <img src="https://assets.tcgdex.net/es/sv/sv03.5/094/low.webp" alt="Carta de Gengar" width="245" height="342" loading="lazy" decoding="async">
       <span class="m-name">Gengar</span>
-      <span class="m-price">46,96 €</span>
+      <span class="m-price">47,01 €</span>
     </a>
 <a class="muneco" href="/carta/sv03-130-umbreon/">
       <img src="https://assets.tcgdex.net/es/sv/sv03/130/low.webp" alt="Carta de Umbreon" width="245" height="342" loading="lazy" decoding="async">
       <span class="m-name">Umbreon</span>
-      <span class="m-price">121,10 €</span>
+      <span class="m-price">116,97 €</span>
     </a>
 <a class="muneco" href="/carta/sv03.5-150-mewtwo/">
       <img src="https://assets.tcgdex.net/es/sv/sv03.5/150/low.webp" alt="Carta de Mewtwo" width="245" height="342" loading="lazy" decoding="async">
       <span class="m-name">Mewtwo</span>
-      <span class="m-price">1,24 €</span>
+      <span class="m-price">0,96 €</span>
     </a>
   </div>
 </section>
@@ -257,14 +536,8 @@ if (location.hostname.endsWith('github.io')) location.replace('https://valorcart
     <a class="tile" href="/carta/sv08.5-161-umbreon-ex/">
   <img src="https://assets.tcgdex.net/es/sv/sv08.5/161/low.webp" alt="Umbreon ex" width="245" height="342" loading="eager" fetchpriority="high" decoding="async" onerror="this.outerHTML='<div class=tile-ph>'+this.alt+'</div>'">
   <span class="tile-name">Umbreon ex</span>
-  <span class="tile-price">1289,68 €</span>
+  <span class="tile-price">1430,00 €</span>
   <span class="tile-set muted">Evoluciones Prismáticas</span>
-</a>
-<a class="tile" href="/carta/swsh12-186-lugia-v/">
-  <img src="https://assets.tcgdex.net/es/swsh/swsh12/186/low.webp" alt="Lugia V" width="245" height="342" loading="eager" fetchpriority="high" decoding="async" onerror="this.outerHTML='<div class=tile-ph>'+this.alt+'</div>'">
-  <span class="tile-name">Lugia V</span>
-  <span class="tile-price">415,32 €</span>
-  <span class="tile-set muted">Tempestad Plateada</span>
 </a>
 <a class="tile" href="/carta/sv03-164-pidgeot-ex/">
   <img src="https://assets.tcgdex.net/es/sv/sv03/164/low.webp" alt="Pidgeot ex" width="245" height="342" loading="eager" fetchpriority="high" decoding="async" onerror="this.outerHTML='<div class=tile-ph>'+this.alt+'</div>'">
@@ -275,103 +548,109 @@ if (location.hostname.endsWith('github.io')) location.replace('https://valorcart
 <a class="tile" href="/carta/sv03.5-199-charizard-ex/">
   <img src="https://assets.tcgdex.net/es/sv/sv03.5/199/low.webp" alt="Charizard ex" width="245" height="342" loading="eager" fetchpriority="high" decoding="async" onerror="this.outerHTML='<div class=tile-ph>'+this.alt+'</div>'">
   <span class="tile-name">Charizard ex</span>
-  <span class="tile-price">291,05 €</span>
+  <span class="tile-price">294,90 €</span>
   <span class="tile-set muted">151</span>
 </a>
 <a class="tile" href="/carta/sv08.5-144-leafeon-ex/">
   <img src="https://assets.tcgdex.net/es/sv/sv08.5/144/low.webp" alt="Leafeon ex" width="245" height="342" loading="eager" fetchpriority="high" decoding="async" onerror="this.outerHTML='<div class=tile-ph>'+this.alt+'</div>'">
   <span class="tile-name">Leafeon ex</span>
-  <span class="tile-price">248,71 €</span>
+  <span class="tile-price">276,99 €</span>
   <span class="tile-set muted">Evoluciones Prismáticas</span>
 </a>
 <a class="tile" href="/carta/sv08.5-156-sylveon-ex/">
   <img src="https://assets.tcgdex.net/es/sv/sv08.5/156/low.webp" alt="Sylveon ex" width="245" height="342" loading="eager" fetchpriority="high" decoding="async" onerror="this.outerHTML='<div class=tile-ph>'+this.alt+'</div>'">
   <span class="tile-name">Sylveon ex</span>
-  <span class="tile-price">231,23 €</span>
+  <span class="tile-price">237,11 €</span>
   <span class="tile-set muted">Evoluciones Prismáticas</span>
 </a>
-<a class="tile" href="/carta/sv08.5-150-glaceon-ex/">
-  <img src="https://assets.tcgdex.net/es/sv/sv08.5/150/low.webp" alt="Glaceon ex" width="245" height="342" loading="lazy" fetchpriority="auto" decoding="async" onerror="this.outerHTML='<div class=tile-ph>'+this.alt+'</div>'">
-  <span class="tile-name">Glaceon ex</span>
-  <span class="tile-price">164,31 €</span>
-  <span class="tile-set muted">Evoluciones Prismáticas</span>
+<a class="tile" href="/carta/sv02-062-pikachu/">
+  <img src="https://assets.tcgdex.net/es/sv/sv02/062/low.webp" alt="Pikachu" width="245" height="342" loading="eager" fetchpriority="high" decoding="async" onerror="this.outerHTML='<div class=tile-ph>'+this.alt+'</div>'">
+  <span class="tile-name">Pikachu</span>
+  <span class="tile-price">212,72 €</span>
+  <span class="tile-set muted">Evoluciones en Paldea</span>
+</a>
+<a class="tile" href="/carta/sv02-203-magikarp/">
+  <img src="https://assets.tcgdex.net/es/sv/sv02/203/low.webp" alt="Magikarp" width="245" height="342" loading="lazy" fetchpriority="auto" decoding="async" onerror="this.outerHTML='<div class=tile-ph>'+this.alt+'</div>'">
+  <span class="tile-name">Magikarp</span>
+  <span class="tile-price">205,67 €</span>
+  <span class="tile-set muted">Evoluciones en Paldea</span>
 </a>
 <a class="tile" href="/carta/sv08.5-162-bramaluna-ex/">
   <img src="https://assets.tcgdex.net/es/sv/sv08.5/162/low.webp" alt="Bramaluna ex" width="245" height="342" loading="lazy" fetchpriority="auto" decoding="async" onerror="this.outerHTML='<div class=tile-ph>'+this.alt+'</div>'">
   <span class="tile-name">Bramaluna ex</span>
-  <span class="tile-price">155,75 €</span>
+  <span class="tile-price">184,59 €</span>
   <span class="tile-set muted">Evoluciones Prismáticas</span>
 </a>
 <a class="tile" href="/carta/sv08.5-149-vaporeon-ex/">
   <img src="https://assets.tcgdex.net/es/sv/sv08.5/149/low.webp" alt="Vaporeon ex" width="245" height="342" loading="lazy" fetchpriority="auto" decoding="async" onerror="this.outerHTML='<div class=tile-ph>'+this.alt+'</div>'">
   <span class="tile-name">Vaporeon ex</span>
-  <span class="tile-price">155,33 €</span>
+  <span class="tile-price">173,43 €</span>
   <span class="tile-set muted">Evoluciones Prismáticas</span>
 </a>
-<a class="tile" href="/carta/sv06-214-greninja-ex/">
-  <img src="https://assets.tcgdex.net/es/sv/sv06/214/low.webp" alt="Greninja ex" width="245" height="342" loading="lazy" fetchpriority="auto" decoding="async" onerror="this.outerHTML='<div class=tile-ph>'+this.alt+'</div>'">
-  <span class="tile-name">Greninja ex</span>
-  <span class="tile-price">154,88 €</span>
-  <span class="tile-set muted">Mascarada Crepuscular</span>
+<a class="tile" href="/carta/sv08.5-150-glaceon-ex/">
+  <img src="https://assets.tcgdex.net/es/sv/sv08.5/150/low.webp" alt="Glaceon ex" width="245" height="342" loading="lazy" fetchpriority="auto" decoding="async" onerror="this.outerHTML='<div class=tile-ph>'+this.alt+'</div>'">
+  <span class="tile-name">Glaceon ex</span>
+  <span class="tile-price">167,12 €</span>
+  <span class="tile-set muted">Evoluciones Prismáticas</span>
 </a>
 <a class="tile" href="/carta/sv08.5-155-espeon-ex/">
   <img src="https://assets.tcgdex.net/es/sv/sv08.5/155/low.webp" alt="Espeon ex" width="245" height="342" loading="lazy" fetchpriority="auto" decoding="async" onerror="this.outerHTML='<div class=tile-ph>'+this.alt+'</div>'">
   <span class="tile-name">Espeon ex</span>
-  <span class="tile-price">152,24 €</span>
-  <span class="tile-set muted">Evoluciones Prismáticas</span>
-</a>
-<a class="tile" href="/carta/sv08.5-146-flareon-ex/">
-  <img src="https://assets.tcgdex.net/es/sv/sv08.5/146/low.webp" alt="Flareon ex" width="245" height="342" loading="lazy" fetchpriority="auto" decoding="async" onerror="this.outerHTML='<div class=tile-ph>'+this.alt+'</div>'">
-  <span class="tile-name">Flareon ex</span>
-  <span class="tile-price">146,44 €</span>
+  <span class="tile-price">167,02 €</span>
   <span class="tile-set muted">Evoluciones Prismáticas</span>
 </a>
 <a class="tile" href="/carta/sv08.5-153-jolteon-ex/">
   <img src="https://assets.tcgdex.net/es/sv/sv08.5/153/low.webp" alt="Jolteon ex" width="245" height="342" loading="lazy" fetchpriority="auto" decoding="async" onerror="this.outerHTML='<div class=tile-ph>'+this.alt+'</div>'">
   <span class="tile-name">Jolteon ex</span>
-  <span class="tile-price">144,28 €</span>
+  <span class="tile-price">154,48 €</span>
+  <span class="tile-set muted">Evoluciones Prismáticas</span>
+</a>
+<a class="tile" href="/carta/sv06-214-greninja-ex/">
+  <img src="https://assets.tcgdex.net/es/sv/sv06/214/low.webp" alt="Greninja ex" width="245" height="342" loading="lazy" fetchpriority="auto" decoding="async" onerror="this.outerHTML='<div class=tile-ph>'+this.alt+'</div>'">
+  <span class="tile-name">Greninja ex</span>
+  <span class="tile-price">153,89 €</span>
+  <span class="tile-set muted">Mascarada Crepuscular</span>
+</a>
+<a class="tile" href="/carta/sv08.5-146-flareon-ex/">
+  <img src="https://assets.tcgdex.net/es/sv/sv08.5/146/low.webp" alt="Flareon ex" width="245" height="342" loading="lazy" fetchpriority="auto" decoding="async" onerror="this.outerHTML='<div class=tile-ph>'+this.alt+'</div>'">
+  <span class="tile-name">Flareon ex</span>
+  <span class="tile-price">146,83 €</span>
   <span class="tile-set muted">Evoluciones Prismáticas</span>
 </a>
 <a class="tile" href="/carta/sv08.5-167-eevee-ex/">
   <img src="https://assets.tcgdex.net/es/sv/sv08.5/167/low.webp" alt="Eevee ex" width="245" height="342" loading="lazy" fetchpriority="auto" decoding="async" onerror="this.outerHTML='<div class=tile-ph>'+this.alt+'</div>'">
   <span class="tile-name">Eevee ex</span>
-  <span class="tile-price">122,52 €</span>
+  <span class="tile-price">123,79 €</span>
   <span class="tile-set muted">Evoluciones Prismáticas</span>
 </a>
 <a class="tile" href="/carta/sv03-130-umbreon/">
   <img src="https://assets.tcgdex.net/es/sv/sv03/130/low.webp" alt="Umbreon" width="245" height="342" loading="lazy" fetchpriority="auto" decoding="async" onerror="this.outerHTML='<div class=tile-ph>'+this.alt+'</div>'">
   <span class="tile-name">Umbreon</span>
-  <span class="tile-price">121,10 €</span>
+  <span class="tile-price">116,97 €</span>
   <span class="tile-set muted">Llamas Obsidianas</span>
 </a>
 <a class="tile" href="/carta/sv03.5-200-blastoise-ex/">
   <img src="https://assets.tcgdex.net/es/sv/sv03.5/200/low.webp" alt="Blastoise ex" width="245" height="342" loading="lazy" fetchpriority="auto" decoding="async" onerror="this.outerHTML='<div class=tile-ph>'+this.alt+'</div>'">
   <span class="tile-name">Blastoise ex</span>
-  <span class="tile-price">115,66 €</span>
+  <span class="tile-price">112,85 €</span>
   <span class="tile-set muted">151</span>
-</a>
-<a class="tile" href="/carta/swsh12-131-dragonite/">
-  <img src="https://assets.tcgdex.net/es/swsh/swsh12/131/low.webp" alt="Dragonite" width="245" height="342" loading="lazy" fetchpriority="auto" decoding="async" onerror="this.outerHTML='<div class=tile-ph>'+this.alt+'</div>'">
-  <span class="tile-name">Dragonite</span>
-  <span class="tile-price">113,23 €</span>
-  <span class="tile-set muted">Tempestad Plateada</span>
 </a>
 <a class="tile" href="/carta/sv03.5-202-zapdos-ex/">
   <img src="https://assets.tcgdex.net/es/sv/sv03.5/202/low.webp" alt="Zapdos ex" width="245" height="342" loading="lazy" fetchpriority="auto" decoding="async" onerror="this.outerHTML='<div class=tile-ph>'+this.alt+'</div>'">
   <span class="tile-name">Zapdos ex</span>
-  <span class="tile-price">89,42 €</span>
-  <span class="tile-set muted">151</span>
-</a>
-<a class="tile" href="/carta/sv03.5-168-charmander/">
-  <img src="https://assets.tcgdex.net/es/sv/sv03.5/168/low.webp" alt="Charmander" width="245" height="342" loading="lazy" fetchpriority="auto" decoding="async" onerror="this.outerHTML='<div class=tile-ph>'+this.alt+'</div>'">
-  <span class="tile-name">Charmander</span>
-  <span class="tile-price">84,69 €</span>
+  <span class="tile-price">101,10 €</span>
   <span class="tile-set muted">151</span>
 </a>
 <a class="tile" href="/carta/sv03.5-198-venusaur-ex/">
   <img src="https://assets.tcgdex.net/es/sv/sv03.5/198/low.webp" alt="Venusaur ex" width="245" height="342" loading="lazy" fetchpriority="auto" decoding="async" onerror="this.outerHTML='<div class=tile-ph>'+this.alt+'</div>'">
   <span class="tile-name">Venusaur ex</span>
-  <span class="tile-price">80,98 €</span>
+  <span class="tile-price">94,16 €</span>
+  <span class="tile-set muted">151</span>
+</a>
+<a class="tile" href="/carta/sv03.5-168-charmander/">
+  <img src="https://assets.tcgdex.net/es/sv/sv03.5/168/low.webp" alt="Charmander" width="245" height="342" loading="lazy" fetchpriority="auto" decoding="async" onerror="this.outerHTML='<div class=tile-ph>'+this.alt+'</div>'">
+  <span class="tile-name">Charmander</span>
+  <span class="tile-price">83,61 €</span>
   <span class="tile-set muted">151</span>
 </a>
 <a class="tile" href="/carta/sv03.5-001-bulbasaur/">
@@ -380,23 +659,23 @@ if (location.hostname.endsWith('github.io')) location.replace('https://valorcart
   <span class="tile-price">80,00 €</span>
   <span class="tile-set muted">151</span>
 </a>
-<a class="tile" href="/carta/sv04-199-groudon/">
-  <img src="https://assets.tcgdex.net/es/sv/sv04/199/low.webp" alt="Groudon" width="245" height="342" loading="lazy" fetchpriority="auto" decoding="async" onerror="this.outerHTML='<div class=tile-ph>'+this.alt+'</div>'">
-  <span class="tile-name">Groudon</span>
-  <span class="tile-price">79,06 €</span>
-  <span class="tile-set muted">Brecha Paradójica</span>
-</a>
 <a class="tile" href="/carta/sv03-022-toedscruel-ex/">
   <img src="https://assets.tcgdex.net/es/sv/sv03/022/low.webp" alt="Toedscruel ex" width="245" height="342" loading="lazy" fetchpriority="auto" decoding="async" onerror="this.outerHTML='<div class=tile-ph>'+this.alt+'</div>'">
   <span class="tile-name">Toedscruel ex</span>
   <span class="tile-price">78,29 €</span>
   <span class="tile-set muted">Llamas Obsidianas</span>
 </a>
-<a class="tile" href="/carta/sv03-223-charizard-ex/">
-  <img src="https://assets.tcgdex.net/es/sv/sv03/223/low.webp" alt="Charizard ex" width="245" height="342" loading="lazy" fetchpriority="auto" decoding="async" onerror="this.outerHTML='<div class=tile-ph>'+this.alt+'</div>'">
-  <span class="tile-name">Charizard ex</span>
-  <span class="tile-price">71,36 €</span>
-  <span class="tile-set muted">Llamas Obsidianas</span>
+<a class="tile" href="/carta/sv06-220-gama/">
+  <img src="https://assets.tcgdex.net/es/sv/sv06/220/low.webp" alt="Gama" width="245" height="342" loading="lazy" fetchpriority="auto" decoding="async" onerror="this.outerHTML='<div class=tile-ph>'+this.alt+'</div>'">
+  <span class="tile-name">Gama</span>
+  <span class="tile-price">78,12 €</span>
+  <span class="tile-set muted">Mascarada Crepuscular</span>
+</a>
+<a class="tile" href="/carta/sv08.5-165-dragapult-ex/">
+  <img src="https://assets.tcgdex.net/es/sv/sv08.5/165/low.webp" alt="Dragapult ex" width="245" height="342" loading="lazy" fetchpriority="auto" decoding="async" onerror="this.outerHTML='<div class=tile-ph>'+this.alt+'</div>'">
+  <span class="tile-name">Dragapult ex</span>
+  <span class="tile-price">76,50 €</span>
+  <span class="tile-set muted">Evoluciones Prismáticas</span>
 </a>
   </div>
 </section>
@@ -418,30 +697,20 @@ if (location.hostname.endsWith('github.io')) location.replace('https://valorcart
   <h2>Índice: las 100 cartas más caras</h2>
   <p class="muted small">Enlaces directos a las fichas con más valor de mercado. Se recalcula a diario.</p>
   <div class="indice">
-    <a href="/carta/base1-4-charizard/"><b>1</b><span>Charizard</span><em>3489,25 €</em></a><a href="/carta/30th-G-mew/"><b>2</b><span>Mew</span><em>2650,23 €</em></a><a href="/carta/30th-R-mew/"><b>3</b><span>Mew</span><em>2476,65 €</em></a><a href="/carta/30th-B-mew/"><b>4</b><span>Mew</span><em>2230,17 €</em></a><a href="/carta/swsh7-215-umbreon-vmax/"><b>5</b><span>Umbreon VMAX</span><em>1934,00 €</em></a><a href="/carta/ru1-7-pikachu/"><b>6</b><span>Pikachu</span><em>1675,54 €</em></a><a href="/carta/sv08.5-161-umbreon-ex/"><b>7</b><span>Umbreon ex</span><em>1289,68 €</em></a><a href="/carta/neo1-9-lugia/"><b>8</b><span>Lugia</span><em>1150,82 €</em></a><a href="/carta/ex10-105-lugia-ex/"><b>9</b><span>Lugia ex</span><em>1116,95 €</em></a><a href="/carta/swsh7-218-rayquaza-vmax/"><b>10</b><span>Rayquaza VMAX</span><em>990,78 €</em></a><a href="/carta/base1-2-blastoise/"><b>11</b><span>Blastoise</span><em>958,83 €</em></a><a href="/carta/ex10-102-espeon-ex/"><b>12</b><span>Espeon ex</span><em>813,18 €</em></a><a href="/carta/ex10-112-umbreon-ex/"><b>13</b><span>Umbreon ex</span><em>807,58 €</em></a><a href="/carta/sv04.5-232-mew-ex/"><b>14</b><span>Mew ex</span><em>788,96 €</em></a><a href="/carta/base1-15-venusaur/"><b>15</b><span>Venusaur</span><em>760,73 €</em></a><a href="/carta/me02.5-284-mega-gengar-ex/"><b>16</b><span>Mega-Gengar ex</span><em>749,06 €</em></a><a href="/carta/me02.5-276-pikachu-ex/"><b>17</b><span>Pikachu ex</span><em>743,48 €</em></a><a href="/carta/base1-10-mewtwo/"><b>18</b><span>Mewtwo</span><em>741,32 €</em></a><a href="/carta/bw6-120-mew-ex/"><b>19</b><span>Mew-EX</span><em>681,22 €</em></a><a href="/carta/me02-125-mega-charizard-x-ex/"><b>20</b><span>Mega-Charizard X ex</span><em>648,24 €</em></a><a href="/carta/ex10-117-celebi-ex/"><b>21</b><span>Celebi ex</span><em>603,52 €</em></a><a href="/carta/swsh11-186-giratina-v/"><b>22</b><span>Giratina V</span><em>595,12 €</em></a><a href="/carta/base2-1-clefable/"><b>23</b><span>Clefable</span><em>527,90 €</em></a><a href="/carta/swsh7-194-rayquaza-v/"><b>24</b><span>Rayquaza V</span><em>512,37 €</em></a><a href="/carta/bw6-124-giratina-ex/"><b>25</b><span>Giratina-EX</span><em>512,25 €</em></a><a href="/carta/base1-12-ninetales/"><b>26</b><span>Ninetales</span><em>507,14 €</em></a><a href="/carta/swshp-SWSH296-festival-de-campeones/"><b>27</b><span>Festival de Campeones</span><em>491,48 €</em></a><a href="/carta/sv10-231-mewtwo-ex-del-team-rocket/"><b>28</b><span>Mewtwo ex del Team Rocket</span><em>488,46 €</em></a><a href="/carta/bw5-60-umbreon/"><b>29</b><span>Umbreon</span><em>487,75 €</em></a><a href="/carta/bw6-128-rayquaza/"><b>30</b><span>Rayquaza</span><em>473,76 €</em></a><a href="/carta/sv10.5b-172-zekrom-ex/"><b>31</b><span>Zekrom ex</span><em>461,19 €</em></a><a href="/carta/swsh8-271-gengar-vmax/"><b>32</b><span>Gengar VMAX</span><em>460,16 €</em></a><a href="/carta/sv10.5w-173-reshiram-ex/"><b>33</b><span>Reshiram ex</span><em>459,94 €</em></a><a href="/carta/svp-045-complejo-turistico-paraiso/"><b>34</b><span>Complejo Turístico Paraíso</span><em>454,64 €</em></a><a href="/carta/base1-16-zapdos/"><b>35</b><span>Zapdos</span><em>449,64 €</em></a><a href="/carta/ru1-10-mew/"><b>36</b><span>Mew</span><em>431,06 €</em></a><a href="/carta/ru1-9-mewtwo/"><b>37</b><span>Mewtwo</span><em>431,06 €</em></a><a href="/carta/swsh7-189-umbreon-v/"><b>38</b><span>Umbreon V</span><em>415,52 €</em></a><a href="/carta/swsh12-186-lugia-v/"><b>39</b><span>Lugia V</span><em>415,32 €</em></a><a href="/carta/sv03-164-pidgeot-ex/"><b>40</b><span>Pidgeot ex</span><em>400,00 €</em></a><a href="/carta/me02-130-mega-charizard-x-ex/"><b>41</b><span>Mega-Charizard X ex</span><em>396,29 €</em></a><a href="/carta/sv10.5b-171-victini/"><b>42</b><span>Victini</span><em>391,47 €</em></a><a href="/carta/base1-58-pikachu/"><b>43</b><span>Pikachu</span><em>389,13 €</em></a><a href="/carta/smp-SM191-mewtwo-y-mew-gx/"><b>44</b><span>Mewtwo y Mew GX</span><em>384,80 €</em></a><a href="/carta/ru1-6-gyarados/"><b>45</b><span>Gyarados</span><em>361,86 €</em></a><a href="/carta/me01-188-mega-lucario-ex/"><b>46</b><span>Mega-Lucario ex</span><em>356,71 €</em></a><a href="/carta/base1-1-alakazam/"><b>47</b><span>Alakazam</span><em>354,76 €</em></a><a href="/carta/hgss1-28-pichu/"><b>48</b><span>Pichu</span><em>354,19 €</em></a><a href="/carta/exu-A-unown/"><b>49</b><span>Unown</span><em>347,77 €</em></a><a href="/carta/ex1-101-mewtwo-ex/"><b>50</b><span>Mewtwo ex</span><em>344,18 €</em></a><a href="/carta/hgssp-HGSS18-tropical-tidal-wave/"><b>51</b><span>Tropical Tidal Wave</span><em>341,89 €</em></a><a href="/carta/base1-6-gyarados/"><b>52</b><span>Gyarados</span><em>335,50 €</em></a><a href="/carta/sv10.5w-172-victini/"><b>53</b><span>Victini</span><em>334,34 €</em></a><a href="/carta/swsh7-192-dragonite-v/"><b>54</b><span>Dragonite V</span><em>328,84 €</em></a><a href="/carta/smp-SM226-charizard/"><b>55</b><span>Charizard</span><em>323,92 €</em></a><a href="/carta/me02.5-294-mega-charizard-y-ex/"><b>56</b><span>Mega-Charizard Y ex</span><em>322,37 €</em></a><a href="/carta/smp-SM158-charizard/"><b>57</b><span>Charizard</span><em>317,92 €</em></a><a href="/carta/svp-150-complejo-turistico-paraiso/"><b>58</b><span>Complejo Turístico Paraíso</span><em>307,22 €</em></a><a href="/carta/svp-101-pikachu/"><b>59</b><span>Pikachu</span><em>295,69 €</em></a><a href="/carta/sv03.5-199-charizard-ex/"><b>60</b><span>Charizard ex</span><em>291,05 €</em></a><a href="/carta/me02.5-290-mega-dragonite-ex/"><b>61</b><span>Mega-Dragonite ex</span><em>289,10 €</em></a><a href="/carta/swsh12.5gg-GG69-giratina-v-astro/"><b>62</b><span>Giratina V-ASTRO</span><em>287,70 €</em></a><a href="/carta/swsh6-201-blaziken-vmax/"><b>63</b><span>Blaziken VMAX</span><em>286,83 €</em></a><a href="/carta/swsh7-205-leafeon-vmax/"><b>64</b><span>Leafeon VMAX</span><em>285,62 €</em></a><a href="/carta/smp-SM168-pikachu-y-zekrom-gx/"><b>65</b><span>Pikachu y Zekrom GX</span><em>279,29 €</em></a><a href="/carta/smp-SM248-pikachu-y-zekrom-gx/"><b>66</b><span>Pikachu y Zekrom GX</span><em>279,29 €</em></a><a href="/carta/ex10-108-scizor-ex/"><b>67</b><span>Scizor ex</span><em>278,57 €</em></a><a href="/carta/swsh7-212-sylveon-vmax/"><b>68</b><span>Sylveon VMAX</span><em>277,76 €</em></a><a href="/carta/ru1-12-lucario/"><b>69</b><span>Lucario</span><em>272,63 €</em></a><a href="/carta/svp-044-charmander/"><b>70</b><span>Charmander</span><em>270,44 €</em></a><a href="/carta/base1-7-hitmonchan/"><b>71</b><span>Hitmonchan</span><em>269,37 €</em></a><a href="/carta/ru1-8-zapdos/"><b>72</b><span>Zapdos</span><em>266,19 €</em></a><a href="/carta/ex10-19-vaporeon/"><b>73</b><span>Vaporeon</span><em>265,30 €</em></a><a href="/carta/bw5-107-darkrai-ex/"><b>74</b><span>Darkrai-EX</span><em>259,33 €</em></a><a href="/carta/base1-3-chansey/"><b>75</b><span>Chansey</span><em>252,92 €</em></a><a href="/carta/ru1-15-rattata/"><b>76</b><span>Rattata</span><em>252,42 €</em></a><a href="/carta/sv10.5b-166-zekrom-ex/"><b>77</b><span>Zekrom ex</span><em>252,00 €</em></a><a href="/carta/bw6-123-rayquaza-ex/"><b>78</b><span>Rayquaza-EX</span><em>251,69 €</em></a><a href="/carta/swsh7-209-glaceon-vmax/"><b>79</b><span>Glaceon VMAX</span><em>249,36 €</em></a><a href="/carta/sv08.5-144-leafeon-ex/"><b>80</b><span>Leafeon ex</span><em>248,71 €</em></a><a href="/carta/bw5-106-groudon-ex/"><b>81</b><span>Groudon-EX</span><em>248,70 €</em></a><a href="/carta/swsh9-154-charizard-v/"><b>82</b><span>Charizard V</span><em>247,38 €</em></a><a href="/carta/base1-11-nidoking/"><b>83</b><span>Nidoking</span><em>242,72 €</em></a><a href="/carta/swsh8-269-mew-vmax/"><b>84</b><span>Mew VMAX</span><em>242,25 €</em></a><a href="/carta/swsh8-270-espeon-vmax/"><b>85</b><span>Espeon VMAX</span><em>241,65 €</em></a><a href="/carta/me02.5-277-pikachu-ex/"><b>86</b><span>Pikachu ex</span><em>241,33 €</em></a><a href="/carta/swsh6-177-moltres-de-galar-v/"><b>87</b><span>Moltres de Galar V</span><em>238,88 €</em></a><a href="/carta/smp-SM163-mimikyu/"><b>88</b><span>Mimikyu</span><em>233,38 €</em></a><a href="/carta/sv08.5-156-sylveon-ex/"><b>89</b><span>Sylveon ex</span><em>231,23 €</em></a><a href="/carta/cel25cc-CC002-charizard/"><b>90</b><span>Charizard</span><em>231,13 €</em></a><a href="/carta/bw5-109-gardevoir/"><b>91</b><span>Gardevoir</span><em>229,18 €</em></a><a href="/carta/sv10.5w-166-reshiram-ex/"><b>92</b><span>Reshiram ex</span><em>228,60 €</em></a><a href="/carta/smp-SM148-festival-de-campeones/"><b>93</b><span>Festival de Campeones</span><em>227,57 €</em></a><a href="/carta/smp-SM231-festival-de-campeones/"><b>94</b><span>Festival de Campeones</span><em>227,57 €</em></a><a href="/carta/smp-SM78-festival-de-campeones/"><b>95</b><span>Festival de Campeones</span><em>227,57 €</em></a><a href="/carta/swshp-SWSH197-glaceon-v-astro/"><b>96</b><span>Glaceon V-ASTRO</span><em>226,19 €</em></a><a href="/carta/svp-051-snorlax/"><b>97</b><span>Snorlax</span><em>225,92 €</em></a><a href="/carta/smp-SM228-armored-mewtwo/"><b>98</b><span>Armored Mewtwo</span><em>223,95 €</em></a><a href="/carta/sv08-238-pikachu-ex/"><b>99</b><span>Pikachu ex</span><em>221,81 €</em></a><a href="/carta/svp-224-complejo-turistico-paraiso/"><b>100</b><span>Complejo Turístico Paraíso</span><em>215,35 €</em></a>
+    <a href="/carta/base1-4-charizard/"><b>1</b><span>Charizard</span><em>3489,25 €</em></a><a href="/carta/30th-G-mew/"><b>2</b><span>Mew</span><em>2805,00 €</em></a><a href="/carta/30th-R-mew/"><b>3</b><span>Mew</span><em>2712,32 €</em></a><a href="/carta/30th-B-mew/"><b>4</b><span>Mew</span><em>2230,17 €</em></a><a href="/carta/ru1-7-pikachu/"><b>5</b><span>Pikachu</span><em>1675,54 €</em></a><a href="/carta/swsh7-215-umbreon-vmax/"><b>6</b><span>Umbreon VMAX</span><em>1661,09 €</em></a><a href="/carta/sv08.5-161-umbreon-ex/"><b>7</b><span>Umbreon ex</span><em>1430,00 €</em></a><a href="/carta/neo1-9-lugia/"><b>8</b><span>Lugia</span><em>1150,82 €</em></a><a href="/carta/ex10-105-lugia-ex/"><b>9</b><span>Lugia ex</span><em>1116,95 €</em></a><a href="/carta/swsh7-218-rayquaza-vmax/"><b>10</b><span>Rayquaza VMAX</span><em>1061,29 €</em></a><a href="/carta/base1-2-blastoise/"><b>11</b><span>Blastoise</span><em>958,83 €</em></a><a href="/carta/sv04.5-232-mew-ex/"><b>12</b><span>Mew ex</span><em>827,00 €</em></a><a href="/carta/ex10-102-espeon-ex/"><b>13</b><span>Espeon ex</span><em>813,18 €</em></a><a href="/carta/ex10-112-umbreon-ex/"><b>14</b><span>Umbreon ex</span><em>807,58 €</em></a><a href="/carta/swsh11-186-giratina-v/"><b>15</b><span>Giratina V</span><em>770,72 €</em></a><a href="/carta/base1-15-venusaur/"><b>16</b><span>Venusaur</span><em>760,73 €</em></a><a href="/carta/base1-10-mewtwo/"><b>17</b><span>Mewtwo</span><em>741,32 €</em></a><a href="/carta/bw6-120-mew-ex/"><b>18</b><span>Mew-EX</span><em>719,22 €</em></a><a href="/carta/me02.5-276-pikachu-ex/"><b>19</b><span>Pikachu ex</span><em>715,27 €</em></a><a href="/carta/me02.5-284-mega-gengar-ex/"><b>20</b><span>Mega-Gengar ex</span><em>670,93 €</em></a><a href="/carta/me02-125-mega-charizard-x-ex/"><b>21</b><span>Mega-Charizard X ex</span><em>658,52 €</em></a><a href="/carta/ex10-117-celebi-ex/"><b>22</b><span>Celebi ex</span><em>603,52 €</em></a><a href="/carta/sv10.5w-173-reshiram-ex/"><b>23</b><span>Reshiram ex</span><em>530,69 €</em></a><a href="/carta/base2-1-clefable/"><b>24</b><span>Clefable</span><em>527,90 €</em></a><a href="/carta/sv10.5b-172-zekrom-ex/"><b>25</b><span>Zekrom ex</span><em>520,60 €</em></a><a href="/carta/swsh7-194-rayquaza-v/"><b>26</b><span>Rayquaza V</span><em>519,36 €</em></a><a href="/carta/swsh8-271-gengar-vmax/"><b>27</b><span>Gengar VMAX</span><em>513,60 €</em></a><a href="/carta/bw6-124-giratina-ex/"><b>28</b><span>Giratina-EX</span><em>512,25 €</em></a><a href="/carta/base1-12-ninetales/"><b>29</b><span>Ninetales</span><em>507,14 €</em></a><a href="/carta/swshp-SWSH296-festival-de-campeones/"><b>30</b><span>Festival de Campeones</span><em>491,48 €</em></a><a href="/carta/bw5-60-umbreon/"><b>31</b><span>Umbreon</span><em>487,75 €</em></a><a href="/carta/sv10-231-mewtwo-ex-del-team-rocket/"><b>32</b><span>Mewtwo ex del Team Rocket</span><em>481,09 €</em></a><a href="/carta/bw6-128-rayquaza/"><b>33</b><span>Rayquaza</span><em>473,76 €</em></a><a href="/carta/svp-045-complejo-turistico-paraiso/"><b>34</b><span>Complejo Turístico Paraíso</span><em>454,64 €</em></a><a href="/carta/base1-16-zapdos/"><b>35</b><span>Zapdos</span><em>449,64 €</em></a><a href="/carta/ru1-10-mew/"><b>36</b><span>Mew</span><em>431,06 €</em></a><a href="/carta/ru1-9-mewtwo/"><b>37</b><span>Mewtwo</span><em>431,06 €</em></a><a href="/carta/sv03-164-pidgeot-ex/"><b>38</b><span>Pidgeot ex</span><em>400,00 €</em></a><a href="/carta/sv10.5b-171-victini/"><b>39</b><span>Victini</span><em>394,56 €</em></a><a href="/carta/swsh12-186-lugia-v/"><b>40</b><span>Lugia V</span><em>394,06 €</em></a><a href="/carta/base1-58-pikachu/"><b>41</b><span>Pikachu</span><em>389,13 €</em></a><a href="/carta/smp-SM191-mewtwo-y-mew-gx/"><b>42</b><span>Mewtwo y Mew GX</span><em>384,80 €</em></a><a href="/carta/ru1-6-gyarados/"><b>43</b><span>Gyarados</span><em>361,86 €</em></a><a href="/carta/base1-1-alakazam/"><b>44</b><span>Alakazam</span><em>354,76 €</em></a><a href="/carta/hgss1-28-pichu/"><b>45</b><span>Pichu</span><em>354,19 €</em></a><a href="/carta/sv10.5w-172-victini/"><b>46</b><span>Victini</span><em>352,30 €</em></a><a href="/carta/swsh7-192-dragonite-v/"><b>47</b><span>Dragonite V</span><em>350,19 €</em></a><a href="/carta/exu-A-unown/"><b>48</b><span>Unown</span><em>347,77 €</em></a><a href="/carta/ex1-101-mewtwo-ex/"><b>49</b><span>Mewtwo ex</span><em>344,18 €</em></a><a href="/carta/hgssp-HGSS18-tropical-tidal-wave/"><b>50</b><span>Tropical Tidal Wave</span><em>341,89 €</em></a><a href="/carta/swsh7-189-umbreon-v/"><b>51</b><span>Umbreon V</span><em>336,12 €</em></a><a href="/carta/base1-6-gyarados/"><b>52</b><span>Gyarados</span><em>335,50 €</em></a><a href="/carta/smp-SM226-charizard/"><b>53</b><span>Charizard</span><em>331,23 €</em></a><a href="/carta/smp-SM158-charizard/"><b>54</b><span>Charizard</span><em>323,92 €</em></a><a href="/carta/swsh7-205-leafeon-vmax/"><b>55</b><span>Leafeon VMAX</span><em>319,35 €</em></a><a href="/carta/smp-SM168-pikachu-y-zekrom-gx/"><b>56</b><span>Pikachu y Zekrom GX</span><em>307,32 €</em></a><a href="/carta/smp-SM248-pikachu-y-zekrom-gx/"><b>57</b><span>Pikachu y Zekrom GX</span><em>307,32 €</em></a><a href="/carta/svp-150-complejo-turistico-paraiso/"><b>58</b><span>Complejo Turístico Paraíso</span><em>307,22 €</em></a><a href="/carta/svp-101-pikachu/"><b>59</b><span>Pikachu</span><em>295,69 €</em></a><a href="/carta/sv03.5-199-charizard-ex/"><b>60</b><span>Charizard ex</span><em>294,90 €</em></a><a href="/carta/swsh12.5gg-GG69-giratina-v-astro/"><b>61</b><span>Giratina V-ASTRO</span><em>287,95 €</em></a><a href="/carta/swsh8-270-espeon-vmax/"><b>62</b><span>Espeon VMAX</span><em>283,38 €</em></a><a href="/carta/sv10.5b-166-zekrom-ex/"><b>63</b><span>Zekrom ex</span><em>283,19 €</em></a><a href="/carta/swsh7-212-sylveon-vmax/"><b>64</b><span>Sylveon VMAX</span><em>282,42 €</em></a><a href="/carta/ex10-108-scizor-ex/"><b>65</b><span>Scizor ex</span><em>278,57 €</em></a><a href="/carta/sv08.5-144-leafeon-ex/"><b>66</b><span>Leafeon ex</span><em>276,99 €</em></a><a href="/carta/ru1-12-lucario/"><b>67</b><span>Lucario</span><em>272,63 €</em></a><a href="/carta/me02.5-290-mega-dragonite-ex/"><b>68</b><span>Mega-Dragonite ex</span><em>271,40 €</em></a><a href="/carta/swsh6-201-blaziken-vmax/"><b>69</b><span>Blaziken VMAX</span><em>270,48 €</em></a><a href="/carta/svp-044-charmander/"><b>70</b><span>Charmander</span><em>270,44 €</em></a><a href="/carta/base1-7-hitmonchan/"><b>71</b><span>Hitmonchan</span><em>269,37 €</em></a><a href="/carta/ru1-8-zapdos/"><b>72</b><span>Zapdos</span><em>266,19 €</em></a><a href="/carta/ex10-19-vaporeon/"><b>73</b><span>Vaporeon</span><em>265,30 €</em></a><a href="/carta/bw5-107-darkrai-ex/"><b>74</b><span>Darkrai-EX</span><em>259,33 €</em></a><a href="/carta/me02.5-294-mega-charizard-y-ex/"><b>75</b><span>Mega-Charizard Y ex</span><em>257,17 €</em></a><a href="/carta/me02.5-277-pikachu-ex/"><b>76</b><span>Pikachu ex</span><em>253,53 €</em></a><a href="/carta/base1-3-chansey/"><b>77</b><span>Chansey</span><em>252,92 €</em></a><a href="/carta/swsh7-209-glaceon-vmax/"><b>78</b><span>Glaceon VMAX</span><em>252,91 €</em></a><a href="/carta/ru1-15-rattata/"><b>79</b><span>Rattata</span><em>252,42 €</em></a><a href="/carta/bw6-123-rayquaza-ex/"><b>80</b><span>Rayquaza-EX</span><em>249,72 €</em></a><a href="/carta/bw5-106-groudon-ex/"><b>81</b><span>Groudon-EX</span><em>248,70 €</em></a><a href="/carta/swsh8-269-mew-vmax/"><b>82</b><span>Mew VMAX</span><em>248,20 €</em></a><a href="/carta/bw5-109-gardevoir/"><b>83</b><span>Gardevoir</span><em>243,28 €</em></a><a href="/carta/base1-11-nidoking/"><b>84</b><span>Nidoking</span><em>242,72 €</em></a><a href="/carta/sv08.5-156-sylveon-ex/"><b>85</b><span>Sylveon ex</span><em>237,11 €</em></a><a href="/carta/smp-SM167-celebi-y-venusaur-gx/"><b>86</b><span>Celebi y Venusaur GX</span><em>231,78 €</em></a><a href="/carta/cel25cc-CC002-charizard/"><b>87</b><span>Charizard</span><em>231,13 €</em></a><a href="/carta/smp-SM148-festival-de-campeones/"><b>88</b><span>Festival de Campeones</span><em>229,31 €</em></a><a href="/carta/smp-SM231-festival-de-campeones/"><b>89</b><span>Festival de Campeones</span><em>229,31 €</em></a><a href="/carta/smp-SM78-festival-de-campeones/"><b>90</b><span>Festival de Campeones</span><em>229,31 €</em></a><a href="/carta/sv10.5w-166-reshiram-ex/"><b>91</b><span>Reshiram ex</span><em>229,13 €</em></a><a href="/carta/swsh7-180-espeon-v/"><b>92</b><span>Espeon V</span><em>226,96 €</em></a><a href="/carta/swshp-SWSH197-glaceon-v-astro/"><b>93</b><span>Glaceon V-ASTRO</span><em>226,19 €</em></a><a href="/carta/svp-051-snorlax/"><b>94</b><span>Snorlax</span><em>225,92 €</em></a><a href="/carta/swsh9-154-charizard-v/"><b>95</b><span>Charizard V</span><em>224,18 €</em></a><a href="/carta/swsh6-177-moltres-de-galar-v/"><b>96</b><span>Moltres de Galar V</span><em>221,14 €</em></a><a href="/carta/me02-130-mega-charizard-x-ex/"><b>97</b><span>Mega-Charizard X ex</span><em>218,43 €</em></a><a href="/carta/svp-224-complejo-turistico-paraiso/"><b>98</b><span>Complejo Turístico Paraíso</span><em>215,35 €</em></a><a href="/carta/sv02-062-pikachu/"><b>99</b><span>Pikachu</span><em>212,72 €</em></a><a href="/carta/ex10-104-ho-oh-ex/"><b>100</b><span>Ho-Oh ex</span><em>209,19 €</em></a>
   </div>
 </section>
 
 <section class="bloque">
   <h2>Todos los sets</h2>
   <div class="indice sets">
-    <a href="/set/base1/"><span>Edición Básica</span><em>102</em></a><a href="/set/30th/"><span>Celebración 30.º Aniversario</span><em>191</em></a><a href="/set/swsh7/"><span>Cielos Evolutivos</span><em>237</em></a><a href="/set/ru1/"><span>Pokémon Rumble</span><em>16</em></a><a href="/set/sv08.5/"><span>Evoluciones Prismáticas</span><em>180</em></a><a href="/set/neo1/"><span>Neo Genesis</span><em>111</em></a><a href="/set/ex10/"><span>EX Fuerzas Ocultas</span><em>117</em></a><a href="/set/sv04.5/"><span>Destinos de Paldea</span><em>245</em></a><a href="/set/me02.5/"><span>Héroes Ascendentes</span><em>295</em></a><a href="/set/bw6/"><span>Dragones Majestuosos</span><em>128</em></a><a href="/set/me02/"><span>Fuegos Fantasmales</span><em>130</em></a><a href="/set/swsh11/"><span>Origen Perdido</span><em>217</em></a><a href="/set/base2/"><span>Jungla</span><em>64</em></a><a href="/set/swshp/"><span>Cartas de promoción ESES</span><em>301</em></a><a href="/set/sv10/"><span>Rivales Predestinados</span><em>244</em></a><a href="/set/bw5/"><span>Oscuros Exploradores</span><em>111</em></a><a href="/set/sv10.5b/"><span>Fulgor Negro</span><em>172</em></a><a href="/set/swsh8/"><span>Golpe Fusión</span><em>284</em></a><a href="/set/sv10.5w/"><span>Llama Blanca</span><em>173</em></a><a href="/set/svp/"><span>SVP Black Star Promos</span><em>198</em></a><a href="/set/swsh12/"><span>Tempestad Plateada</span><em>215</em></a><a href="/set/sv03/"><span>Llamas Obsidianas</span><em>230</em></a><a href="/set/smp/"><span>SL Cartas de promoción</span><em>240</em></a><a href="/set/me01/"><span>Megaevolución</span><em>188</em></a><a href="/set/hgss1/"><span>HeartGold SoulSilver</span><em>124</em></a><a href="/set/exu/"><span>EX Fuerzas Ocultas Unown</span><em>27</em></a><a href="/set/ex1/"><span>Rubí &amp; Zafiro</span><em>109</em></a><a href="/set/hgssp/"><span>HGSS Black Star Promos</span><em>25</em></a><a href="/set/sv03.5/"><span>151</span><em>207</em></a><a href="/set/swsh12.5gg/"><span>Cenit Supremo Galería de Galar</span><em>70</em></a><a href="/set/swsh6/"><span>Reinado Escalofriante</span><em>233</em></a><a href="/set/swsh9/"><span>Astros Brillantes</span><em>186</em></a><a href="/set/cel25cc/"><span>Celebraciones Colección Clásica</span><em>25</em></a><a href="/set/sv08/"><span>Chispas Fulgurantes</span><em>252</em></a><a href="/set/sv02/"><span>Evoluciones en Paldea</span><em>279</em></a><a href="/set/me03/"><span>Equilibrio Perfecto</span><em>124</em></a><a href="/set/me04/"><span>Caos Creciente</span><em>122</em></a><a href="/set/bw4/"><span>Próximos Destinos</span><em>103</em></a><a href="/set/me05/"><span>Oscuridad Absoluta</span><em>120</em></a><a href="/set/sm3/"><span>Sombras Ardientes</span><em>169</em></a><a href="/set/swsh4/"><span>Voltaje Vívido</span><em>203</em></a><a href="/set/swsh4.5sv/"><span>Destinos Brillantes Tesoro Brillante</span><em>122</em></a><a href="/set/sv06/"><span>Mascarada Crepuscular</span><em>226</em></a><a href="/set/bw7/"><span>Fronteras Cruzadas</span><em>153</em></a><a href="/set/bw1/"><span>Negro y Blanco</span><em>115</em></a><a href="/set/mep/"><span>MEP Black Star Promos</span><em>96</em></a><a href="/set/base3/"><span>Fósil</span><em>62</em></a><a href="/set/hgss2/"><span>Liberados</span><em>96</em></a><a href="/set/swsh5/"><span>Estilos de Combate</span><em>183</em></a><a href="/set/swsh10/"><span>Resplandor Astral</span><em>216</em></a><a href="/set/swsh11tg/"><span>Origen Perdido Galería de Entrenador</span><em>30</em></a><a href="/set/bw3/"><span>Nobles Victorias</span><em>102</em></a><a href="/set/swsh12tg/"><span>Tempestad Plateada Galería de Entrenador</span><em>30</em></a><a href="/set/swsh10tg/"><span>Resplandor Astral Galería de Entrenador</span><em>30</em></a><a href="/set/bw2/"><span>Fuerzas Emergentes</span><em>98</em></a><a href="/set/pl1/"><span>Platino</span><em>133</em></a><a href="/set/sv09/"><span>Juntos de Aventuras</span><em>190</em></a><a href="/set/pl4/"><span>Arceus</span><em>111</em></a><a href="/set/sv04/"><span>Brecha Paradójica</span><em>266</em></a><a href="/set/sv07/"><span>Corona Astral</span><em>175</em></a><a href="/set/swsh9tg/"><span>Astros Brillantes Galería de Entrenador</span><em>30</em></a><a href="/set/swsh10.5/"><span>Pokémon GO</span><em>88</em></a><a href="/set/sv05/"><span>Fuerzas Temporales</span><em>218</em></a><a href="/set/cel25/"><span>Celebraciones</span><em>25</em></a><a href="/set/swsh12.5/"><span>Cenit Supremo</span><em>160</em></a><a href="/set/swsh2/"><span>Choque Rebelde</span><em>209</em></a><a href="/set/sv06.5/"><span>Fabula Sombría</span><em>99</em></a><a href="/set/swsh3/"><span>Oscuridad Incandescente</span><em>201</em></a><a href="/set/2012bw/"><span>Colección de McDonald's 2012</span><em>12</em></a><a href="/set/basep/"><span>Wizards Black Star Promos</span><em>53</em></a><a href="/set/2021swsh/"><span>Colección de McDonald's 2021</span><em>25</em></a><a href="/set/tk-hs-g/"><span>Kit de Entrenador HeatGold &amp; SoulSilver (Gyarados)</span><em>30</em></a><a href="/set/tk-hs-r/"><span>Kit de Entrenador HeatGold &amp; SoulSilver (Raichu)</span><em>30</em></a><a href="/set/tk-ex-latia/"><span>Kit de Entrenador EX (Latias)</span><em>10</em></a><a href="/set/tk-ex-latio/"><span>Kit de Entrenador EX (Latios)</span><em>10</em></a><a href="/set/swsh4.5/"><span>Destinos Brillantes</span><em>73</em></a><a href="/set/tk-ex-p/"><span>Kit de Entrenador EX (Plusle)</span><em>12</em></a><a href="/set/2011bw/"><span>Colección de McDonald's 2011</span><em>12</em></a><a href="/set/tk-ex-m/"><span>Kit de Entrenador EX (Ninun)</span><em>12</em></a><a href="/set/2023sv/"><span>Colección de McDonald's 2023</span><em>15</em></a><a href="/set/bw10/"><span>Explosión Plasma</span><em>105</em></a><a href="/set/2024sv/"><span>Colección de McDonald's 2024</span><em>15</em></a><a href="/set/2022swsh/"><span>Colección de McDonald's 2022</span><em>15</em></a><a href="/set/sve/"><span>Escarlata y Púrpura Energía</span><em>24</em></a><a href="/set/sm9/"><span>Union de Aliados</span><em>196</em></a><a href="/set/tk/"><span>tk</span><em>337</em></a><a href="/set/tk-dp-l/"><span>Kit de Entrenador Diamante &amp; Perla (Lucario)</span><em>11</em></a><a href="/set/tk-dp-m/"><span>Kit de Entrenador Diamante &amp; Perla (Manaphy)</span><em>12</em></a><a href="/set/sm11/"><span>Mentes Unidas</span><em>258</em></a><a href="/set/sm10/"><span>Vínculos Indestructibles</span><em>234</em></a><a href="/set/sm6/"><span>Luz Prohibida</span><em>146</em></a><a href="/set/mee/"><span>Megaevolución Energía</span><em>16</em></a><a href="/set/A1/"><span>Genes Formidables</span><em>286</em></a><a href="/set/A1a/"><span>La Isla Singular</span><em>86</em></a><a href="/set/A2/"><span>Pugna Espaciotemporal</span><em>207</em></a><a href="/set/A2a/"><span>Luz Triunfal</span><em>96</em></a><a href="/set/A2b/"><span>Festival Brillante</span><em>111</em></a><a href="/set/A3/"><span>Guardianes Celestiales</span><em>239</em></a><a href="/set/A4a/"><span>Manantial Oculto</span><em>105</em></a><a href="/set/B1a/"><span>Fuego Carmesí</span><em>103</em></a><a href="/set/B2/"><span>Desfile de Ensueño</span><em>234</em></a><a href="/set/B2a/"><span>Paldean Wonders</span><em>129</em></a><a href="/set/P/"><span>P</span><em>92</em></a><a href="/set/bw8/"><span>Tormenta Plasma</span><em>138</em></a><a href="/set/bw9/"><span>Glaciación Plasma</span><em>122</em></a><a href="/set/bwp/"><span>NB Promo</span><em>101</em></a><a href="/set/det1/"><span>Detective Pikachu</span><em>18</em></a><a href="/set/dp1/"><span>Diamante &amp; Perla</span><em>130</em></a><a href="/set/dp2/"><span>Tesoros Misteriosos</span><em>124</em></a><a href="/set/dp3/"><span>Maravillas Secretas</span><em>132</em></a><a href="/set/dp4/"><span>Grandes Encuentros</span><em>106</em></a><a href="/set/dp6/"><span>Despertar de las Leyendas</span><em>146</em></a><a href="/set/dp7/"><span>Frente Tormentoso</span><em>106</em></a><a href="/set/dpp/"><span>DP Black Star Promos</span><em>56</em></a><a href="/set/dv1/"><span>Tesoro de Dragones</span><em>21</em></a><a href="/set/g1/"><span>Generaciones</span><em>117</em></a><a href="/set/me06/"><span>Dominio Delta</span><em>141</em></a><a href="/set/np/"><span>Nintendo Black Star Promos</span><em>40</em></a><a href="/set/sm1/"><span>Sol y Luna</span><em>163</em></a><a href="/set/sm115/"><span>Destinos Ocultos</span><em>69</em></a><a href="/set/sm12/"><span>Eclipse Cósmico</span><em>271</em></a><a href="/set/sm2/"><span>Albor de Guadianes</span><em>169</em></a><a href="/set/sm3.5/"><span>Leyendas Luminosas</span><em>78</em></a><a href="/set/sm4/"><span>Invasión Carmesí</span><em>124</em></a><a href="/set/sm5/"><span>Ultraprisma</span><em>173</em></a><a href="/set/sm7/"><span>Tormenta Celestial</span><em>183</em></a><a href="/set/sm7.5/"><span>Majestad De Dragones</span><em>78</em></a><a href="/set/sm8/"><span>Truenos Perdidos</span><em>236</em></a><a href="/set/sma/"><span>Destinos Ocultos Tesoro Brillante</span><em>94</em></a><a href="/set/sv01/"><span>Escarlata y Púrpura</span><em>258</em></a><a href="/set/swsh1/"><span>Espada y Escudo</span><em>216</em></a><a href="/set/swsh3.5/"><span>Camino de Campeones</span><em>80</em></a><a href="/set/xy1/"><span>XY</span><em>146</em></a><a href="/set/xy10/"><span>Destinos Enfrentados</span><em>129</em></a><a href="/set/xy11/"><span>Asedio de Vapor</span><em>116</em></a><a href="/set/xy12/"><span>Evoluciones</span><em>113</em></a><a href="/set/xy2/"><span>Destellos de Fuego</span><em>110</em></a><a href="/set/xy3/"><span>Puños Furiosos</span><em>114</em></a><a href="/set/xy4/"><span>Fuerzas Fantasmales</span><em>124</em></a><a href="/set/xy5/"><span>Duelos Primigenios</span><em>164</em></a><a href="/set/xy6/"><span>Cielos Rugientes</span><em>112</em></a><a href="/set/xy7/"><span>Antiguos Orígenes</span><em>101</em></a><a href="/set/xy8/"><span>Turbo Impulso</span><em>165</em></a><a href="/set/xy9/"><span>TURBOLímite</span><em>126</em></a><a href="/set/xya/"><span>Cartas alternativas</span><em>6</em></a><a href="/set/xyp/"><span>XY Cartas de promoción</span><em>216</em></a>
+    <a href="/set/base1/"><span>Edición Básica</span><em>102</em></a><a href="/set/30th/"><span>Celebración 30.º Aniversario</span><em>191</em></a><a href="/set/ru1/"><span>Pokémon Rumble</span><em>16</em></a><a href="/set/swsh7/"><span>Cielos Evolutivos</span><em>237</em></a><a href="/set/sv08.5/"><span>Evoluciones Prismáticas</span><em>180</em></a><a href="/set/neo1/"><span>Neo Genesis</span><em>111</em></a><a href="/set/ex10/"><span>EX Fuerzas Ocultas</span><em>117</em></a><a href="/set/sv04.5/"><span>Destinos de Paldea</span><em>245</em></a><a href="/set/swsh11/"><span>Origen Perdido</span><em>217</em></a><a href="/set/bw6/"><span>Dragones Majestuosos</span><em>128</em></a><a href="/set/me02.5/"><span>Héroes Ascendentes</span><em>295</em></a><a href="/set/me02/"><span>Fuegos Fantasmales</span><em>130</em></a><a href="/set/sv10.5w/"><span>Llama Blanca</span><em>173</em></a><a href="/set/base2/"><span>Jungla</span><em>64</em></a><a href="/set/sv10.5b/"><span>Fulgor Negro</span><em>172</em></a><a href="/set/swsh8/"><span>Golpe Fusión</span><em>284</em></a><a href="/set/swshp/"><span>Cartas de promoción ESES</span><em>301</em></a><a href="/set/bw5/"><span>Oscuros Exploradores</span><em>111</em></a><a href="/set/sv10/"><span>Rivales Predestinados</span><em>244</em></a><a href="/set/svp/"><span>SVP Black Star Promos</span><em>198</em></a><a href="/set/sv03/"><span>Llamas Obsidianas</span><em>230</em></a><a href="/set/swsh12/"><span>Tempestad Plateada</span><em>215</em></a><a href="/set/smp/"><span>SL Cartas de promoción</span><em>240</em></a><a href="/set/hgss1/"><span>HeartGold SoulSilver</span><em>124</em></a><a href="/set/exu/"><span>EX Fuerzas Ocultas Unown</span><em>27</em></a><a href="/set/ex1/"><span>Rubí &amp; Zafiro</span><em>109</em></a><a href="/set/hgssp/"><span>HGSS Black Star Promos</span><em>25</em></a><a href="/set/sv03.5/"><span>151</span><em>207</em></a><a href="/set/swsh12.5gg/"><span>Cenit Supremo Galería de Galar</span><em>70</em></a><a href="/set/swsh6/"><span>Reinado Escalofriante</span><em>233</em></a><a href="/set/cel25cc/"><span>Celebraciones Colección Clásica</span><em>25</em></a><a href="/set/swsh9/"><span>Astros Brillantes</span><em>186</em></a><a href="/set/sv02/"><span>Evoluciones en Paldea</span><em>279</em></a><a href="/set/me03/"><span>Equilibrio Perfecto</span><em>124</em></a><a href="/set/bw4/"><span>Próximos Destinos</span><em>103</em></a><a href="/set/me05/"><span>Oscuridad Absoluta</span><em>120</em></a><a href="/set/swsh4.5sv/"><span>Destinos Brillantes Tesoro Brillante</span><em>122</em></a><a href="/set/sv08/"><span>Chispas Fulgurantes</span><em>252</em></a><a href="/set/bw7/"><span>Fronteras Cruzadas</span><em>153</em></a><a href="/set/me01/"><span>Megaevolución</span><em>188</em></a><a href="/set/swsh5/"><span>Estilos de Combate</span><em>183</em></a><a href="/set/sm3/"><span>Sombras Ardientes</span><em>169</em></a><a href="/set/bw1/"><span>Negro y Blanco</span><em>115</em></a><a href="/set/sv06/"><span>Mascarada Crepuscular</span><em>226</em></a><a href="/set/mep/"><span>MEP Black Star Promos</span><em>96</em></a><a href="/set/swsh11tg/"><span>Origen Perdido Galería de Entrenador</span><em>30</em></a><a href="/set/swsh10/"><span>Resplandor Astral</span><em>216</em></a><a href="/set/hgss2/"><span>Liberados</span><em>96</em></a><a href="/set/base3/"><span>Fósil</span><em>62</em></a><a href="/set/swsh4/"><span>Voltaje Vívido</span><em>203</em></a><a href="/set/me04/"><span>Caos Creciente</span><em>122</em></a><a href="/set/swsh12tg/"><span>Tempestad Plateada Galería de Entrenador</span><em>30</em></a><a href="/set/bw3/"><span>Nobles Victorias</span><em>102</em></a><a href="/set/swsh10tg/"><span>Resplandor Astral Galería de Entrenador</span><em>30</em></a><a href="/set/bw2/"><span>Fuerzas Emergentes</span><em>98</em></a><a href="/set/sv09/"><span>Juntos de Aventuras</span><em>190</em></a><a href="/set/pl1/"><span>Platino</span><em>133</em></a><a href="/set/swsh10.5/"><span>Pokémon GO</span><em>88</em></a><a href="/set/sv05/"><span>Fuerzas Temporales</span><em>218</em></a><a href="/set/swsh9tg/"><span>Astros Brillantes Galería de Entrenador</span><em>30</em></a><a href="/set/pl4/"><span>Arceus</span><em>111</em></a><a href="/set/sv04/"><span>Brecha Paradójica</span><em>266</em></a><a href="/set/sv07/"><span>Corona Astral</span><em>175</em></a><a href="/set/cel25/"><span>Celebraciones</span><em>25</em></a><a href="/set/swsh2/"><span>Choque Rebelde</span><em>209</em></a><a href="/set/swsh12.5/"><span>Cenit Supremo</span><em>160</em></a><a href="/set/swsh3/"><span>Oscuridad Incandescente</span><em>201</em></a><a href="/set/sv06.5/"><span>Fabula Sombría</span><em>99</em></a><a href="/set/2012bw/"><span>Colección de McDonald's 2012</span><em>12</em></a><a href="/set/basep/"><span>Wizards Black Star Promos</span><em>53</em></a><a href="/set/2021swsh/"><span>Colección de McDonald's 2021</span><em>25</em></a><a href="/set/tk-hs-g/"><span>Kit de Entrenador HeatGold &amp; SoulSilver (Gyarados)</span><em>30</em></a><a href="/set/tk-hs-r/"><span>Kit de Entrenador HeatGold &amp; SoulSilver (Raichu)</span><em>30</em></a><a href="/set/tk-ex-latia/"><span>Kit de Entrenador EX (Latias)</span><em>10</em></a><a href="/set/tk-ex-latio/"><span>Kit de Entrenador EX (Latios)</span><em>10</em></a><a href="/set/swsh4.5/"><span>Destinos Brillantes</span><em>73</em></a><a href="/set/tk-ex-p/"><span>Kit de Entrenador EX (Plusle)</span><em>12</em></a><a href="/set/2011bw/"><span>Colección de McDonald's 2011</span><em>12</em></a><a href="/set/tk-ex-m/"><span>Kit de Entrenador EX (Ninun)</span><em>12</em></a><a href="/set/2023sv/"><span>Colección de McDonald's 2023</span><em>15</em></a><a href="/set/2022swsh/"><span>Colección de McDonald's 2022</span><em>15</em></a><a href="/set/2024sv/"><span>Colección de McDonald's 2024</span><em>15</em></a><a href="/set/bw10/"><span>Explosión Plasma</span><em>105</em></a><a href="/set/sve/"><span>Escarlata y Púrpura Energía</span><em>24</em></a><a href="/set/tk/"><span>tk</span><em>337</em></a><a href="/set/tk-dp-l/"><span>Kit de Entrenador Diamante &amp; Perla (Lucario)</span><em>11</em></a><a href="/set/tk-dp-m/"><span>Kit de Entrenador Diamante &amp; Perla (Manaphy)</span><em>12</em></a><a href="/set/sm9/"><span>Union de Aliados</span><em>196</em></a><a href="/set/sm11/"><span>Mentes Unidas</span><em>258</em></a><a href="/set/sm6/"><span>Luz Prohibida</span><em>146</em></a><a href="/set/sm10/"><span>Vínculos Indestructibles</span><em>234</em></a><a href="/set/mee/"><span>Megaevolución Energía</span><em>16</em></a><a href="/set/A1/"><span>Genes Formidables</span><em>286</em></a><a href="/set/A1a/"><span>La Isla Singular</span><em>86</em></a><a href="/set/A2/"><span>Pugna Espaciotemporal</span><em>207</em></a><a href="/set/A2a/"><span>Luz Triunfal</span><em>96</em></a><a href="/set/A2b/"><span>Festival Brillante</span><em>111</em></a><a href="/set/A3/"><span>Guardianes Celestiales</span><em>239</em></a><a href="/set/A4a/"><span>Manantial Oculto</span><em>105</em></a><a href="/set/B1a/"><span>Fuego Carmesí</span><em>103</em></a><a href="/set/B2/"><span>Desfile de Ensueño</span><em>234</em></a><a href="/set/B2a/"><span>Paldean Wonders</span><em>129</em></a><a href="/set/P/"><span>P</span><em>92</em></a><a href="/set/bw8/"><span>Tormenta Plasma</span><em>138</em></a><a href="/set/bw9/"><span>Glaciación Plasma</span><em>122</em></a><a href="/set/bwp/"><span>NB Promo</span><em>101</em></a><a href="/set/det1/"><span>Detective Pikachu</span><em>18</em></a><a href="/set/dp1/"><span>Diamante &amp; Perla</span><em>130</em></a><a href="/set/dp2/"><span>Tesoros Misteriosos</span><em>124</em></a><a href="/set/dp3/"><span>Maravillas Secretas</span><em>132</em></a><a href="/set/dp4/"><span>Grandes Encuentros</span><em>106</em></a><a href="/set/dp6/"><span>Despertar de las Leyendas</span><em>146</em></a><a href="/set/dp7/"><span>Frente Tormentoso</span><em>106</em></a><a href="/set/dpp/"><span>DP Black Star Promos</span><em>56</em></a><a href="/set/dv1/"><span>Tesoro de Dragones</span><em>21</em></a><a href="/set/g1/"><span>Generaciones</span><em>117</em></a><a href="/set/me06/"><span>Dominio Delta</span><em>141</em></a><a href="/set/np/"><span>Nintendo Black Star Promos</span><em>40</em></a><a href="/set/sm1/"><span>Sol y Luna</span><em>163</em></a><a href="/set/sm115/"><span>Destinos Ocultos</span><em>69</em></a><a href="/set/sm12/"><span>Eclipse Cósmico</span><em>271</em></a><a href="/set/sm2/"><span>Albor de Guadianes</span><em>169</em></a><a href="/set/sm3.5/"><span>Leyendas Luminosas</span><em>78</em></a><a href="/set/sm4/"><span>Invasión Carmesí</span><em>124</em></a><a href="/set/sm5/"><span>Ultraprisma</span><em>173</em></a><a href="/set/sm7/"><span>Tormenta Celestial</span><em>183</em></a><a href="/set/sm7.5/"><span>Majestad De Dragones</span><em>78</em></a><a href="/set/sm8/"><span>Truenos Perdidos</span><em>236</em></a><a href="/set/sma/"><span>Destinos Ocultos Tesoro Brillante</span><em>94</em></a><a href="/set/sv01/"><span>Escarlata y Púrpura</span><em>258</em></a><a href="/set/swsh1/"><span>Espada y Escudo</span><em>216</em></a><a href="/set/swsh3.5/"><span>Camino de Campeones</span><em>80</em></a><a href="/set/xy1/"><span>XY</span><em>146</em></a><a href="/set/xy10/"><span>Destinos Enfrentados</span><em>129</em></a><a href="/set/xy11/"><span>Asedio de Vapor</span><em>116</em></a><a href="/set/xy12/"><span>Evoluciones</span><em>113</em></a><a href="/set/xy2/"><span>Destellos de Fuego</span><em>110</em></a><a href="/set/xy3/"><span>Puños Furiosos</span><em>114</em></a><a href="/set/xy4/"><span>Fuerzas Fantasmales</span><em>124</em></a><a href="/set/xy5/"><span>Duelos Primigenios</span><em>164</em></a><a href="/set/xy6/"><span>Cielos Rugientes</span><em>112</em></a><a href="/set/xy7/"><span>Antiguos Orígenes</span><em>101</em></a><a href="/set/xy8/"><span>Turbo Impulso</span><em>165</em></a><a href="/set/xy9/"><span>TURBOLímite</span><em>126</em></a><a href="/set/xya/"><span>Cartas alternativas</span><em>6</em></a><a href="/set/xyp/"><span>XY Cartas de promoción</span><em>216</em></a>
   </div>
   <p class="muted small"><a href="/sets/">Ver los 146 sets agrupados por serie</a></p>
 </section>
 
-<section class="bloque">
-  <h2>Lo que se movió el 2026-12-02</h2>
-  <p class="muted small">Comparado con el día anterior. Solo cartas de más de 5 € y movimientos de hasta el 60 %: por debajo de 5 € y por encima del 60 % hay dos anuncios y un cambio de versión, no una noticia.</p>
-  
-  <style>.movlista{list-style:none;padding:0;margin:10px 0 4px;display:grid;grid-template-columns:1fr 1fr;gap:6px 22px}
-  @media(max-width:760px){.movlista{grid-template-columns:1fr}}
-  .movlista li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #eee7d9;font-size:.95rem}
-  .movlista a{text-decoration:none;font-weight:600}
-  .movlista .c{color:#8a6400;font-variant-numeric:tabular-nums;white-space:nowrap}</style>
-  <ul class="movlista"><li><a href="/carta/swsh9tg-TG01-flareon/">Flareon</a><span class="c">17,27 € · +57,3 %</span></li><li><a href="/carta/swsh4-44-pikachu-vmax/">Pikachu VMAX</a><span class="c">9,18 € · +55,9 %</span></li><li><a href="/carta/smp-SM139-salamence-gx/">Salamence GX</a><span class="c">3,59 € · -36,2 %</span></li><li><a href="/carta/swsh10-186-nakara/">Nákara</a><span class="c">4,06 € · -28,3 %</span></li><li><a href="/carta/smp-SM70-ho-oh-luminoso/">Ho-Oh Luminoso</a><span class="c">68,99 € · -28,0 %</span></li></ul>
-  <p class="muted small">Actualizado: 2026-12-02 · <a href="/mercado/">ver el radar completo</a></p>
-</section>
+<section class="bloque"><h2>Lo que se movió el 2026-12-03</h2>
+  <p class="muted small">Hoy ninguna carta de más de 5 € se ha movido más de un 3 %. El mercado está plano.</p></section>
 
 <section class="bloque">
   <h2>Cómo se calcula lo que vale tu colección</h2>
@@ -486,11 +755,11 @@ if (location.hostname.endsWith('github.io')) location.replace('https://valorcart
   <p class="disclosure">En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables.</p>
   <p class="foot-links">
     <a href="/indice/">Índice del mercado</a> · <a href="/datos/">Datos abiertos (CSV)</a> · <a href="/valorar-coleccion/">Valorar mi colección</a> · <a href="/caras/">Las más caras</a> · <a href="/guias/">Guías</a> · <a href="/productos/">Productos</a> · <a href="/tiendas/">Para tiendas</a> · <a href="/alertas/">Alertas de precio</a> · <a href="https://github.com/valorcarta/precios-cartas-datos">Datos abiertos</a> ·
-    <a href="/informe-muestra/">Informe de muestra</a> · <a href="/pagar/">Informe ValorCarta</a> · <a href="/contacto/">Contacto</a> · <a href="/circulo/">Liga</a> · <a href="/aviso-legal/">Aviso legal</a> · <a href="/privacidad/">Privacidad</a>
+    <a href="/informe-muestra/">Informe de muestra</a> · <a href="/contacto/">Contacto</a> · <a href="/pagar/">Informe ValorCarta</a> · <a href="/aviso-legal/">Aviso legal</a> · <a href="/privacidad/">Privacidad</a>
   </p>
   <p class="muted">Precios de referencia de Cardmarket, actualizados a diario. No es una tasación: el estado de la carta manda. © 2026 ValorCarta</p>
 </footer>
-<script src="/assets/app.js?v=b74b9cfc63a2cbb698ef5f0fd85eb2" defer></script>
+<script src="/assets/app.js?v=b74b9cfc63a2cbb698ef5f0fd85eb2?v=7cdbfb3a02b5d71fcfe75f0fd85eb2" defer></script>
 
 <script data-goatcounter="https://valorcarta.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script defer>(function(){try{var k=location.pathname.replace(/[^a-zA-Z0-9]+/g,"_").replace(/^_+|_+$/g,"")||"home";
